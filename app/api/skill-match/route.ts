@@ -1,6 +1,6 @@
 export const runtime = "edge";
 
-const RESUME = `Jwala Baheliya — Senior Frontend Developer (8+ years). Skills: HTML5, CSS3, SCSS, JavaScript, TypeScript, React, Next.js, Tailwind, Framer Motion, GSAP, Three.js, Vite, accessibility, performance. Brands: Rustomjee, Godrej, Kotak, Tata, Shapoorji, VIP Bags. Kyoorius 2023.`;
+const RESUME = `Jwala Baheliya — Senior Frontend Developer | React.js | Next.js | UI Engineer (10 Years). Skills: HTML5, CSS3, SCSS, JavaScript ES6+, TypeScript, React.js, Next.js, Material UI, shadcn/ui, Tailwind CSS, Zustand, GSAP, Lottie, SVG & CSS Animations, WCAG Accessibility, Core Web Vitals, Lighthouse 90+, 20% faster load times, 15% retention lift. AI Tools: Claude, ChatGPT, GitHub Copilot, Figma MCP Server. Portfolio R&D: Three.js, React Three Fiber, Drei. Clients: Godrej, Kotak Investment Banking, Tata Chemicals, Shapoorji Pallonji, Rustomjee, VIP Bags, RMZ, Yes Bank, AU Bank. Education: B.Sc. IT – Mumbai University. Award: Kyoorius Design Award 2023 – Team Contribution.`;
 
 export async function POST(request: Request) {
   try {

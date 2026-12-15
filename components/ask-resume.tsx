@@ -16,17 +16,18 @@ const SUGGESTIONS = [
 // so the chat still works when LOVABLE_API_KEY is out of credits or the
 // gateway is unreachable.
 const FACTS: { match: RegExp; answer: string }[] = [
-  { match: /(experience|years|how long)/i, answer: "Jwala has **8+ years** of frontend experience — currently Senior Frontend Developer at Bombay DC, previously HRMantra and Technofra." },
-  { match: /(hire|available|availability|open to|freelance|contract|join)/i, answer: "**Yes — open to opportunities.** Based in Mumbai, IST. Reach him at **jaybaheliya@gmail.com**." },
-  { match: /(contact|email|reach|phone)/i, answer: "📧 **jaybaheliya@gmail.com** — fastest way to reach Jwala." },
-  { match: /(next\.?js|nextjs)/i, answer: "Yes — Next.js is part of his core stack alongside React, TypeScript, and TanStack." },
-  { match: /(react|typescript|ts\b)/i, answer: "Core stack: **React, TypeScript, Next.js, TanStack, Tailwind, Framer Motion, Three.js**." },
-  { match: /(skill|stack|tech|tools)/i, answer: "**Frontend:** React, Next.js, TypeScript, Tailwind, Framer Motion, Three.js, GSAP, Redux, Zustand, Vite. **Design:** Figma, design systems, accessibility, motion." },
-  { match: /(brand|client|company|worked|project)/i, answer: "Shipped for **Rustomjee, Godrej, Kotak, Yes Bank, AU Bank, VIP Bags, Bharat Connect, RMZ, Kokuyo Camlin, Delhi Redz, Employee Vibes, Bits Design School, Mezete, Kasih Food** and more." },
-  { match: /(location|where|based|city|mumbai|india|remote)/i, answer: "Based in **Mumbai, India (IST)** — open to remote and hybrid roles globally." },
-  { match: /(education|degree|study|college)/i, answer: "Graduate in Computer Applications. Self-driven learner — 8+ years shipping production frontend." },
+  { match: /(experience|years|how long)/i, answer: "Jwala has **10 years** of frontend experience (since July 2016) — currently at Bombay Design Centre, previously HRMantra Software Pvt Ltd and Technofra Pvt Ltd." },
+  { match: /(hire|available|availability|open to|freelance|contract|join)/i, answer: "**Yes — open to Senior Frontend, React, Next.js & UI Engineer roles.** Based in Mumbai, India (IST). Reach him at **jaybaheliya@gmail.com**." },
+  { match: /(contact|email|reach|phone|github|linkedin)/i, answer: "Email: **jaybaheliya@gmail.com** · GitHub: **github.com/jaybaheliya** · LinkedIn: **jwala-baheliya-a82a5411b**." },
+  { match: /(next\.?js|nextjs)/i, answer: "Yes — Next.js and React.js with TypeScript are central to his stack alongside Material UI, shadcn/ui, Tailwind CSS, and Zustand." },
+  { match: /(react|typescript|ts\b)/i, answer: "Core production stack: **React.js, Next.js, TypeScript, JavaScript ES6+, HTML5, CSS3, SCSS, Material UI, shadcn/ui, Tailwind CSS, Zustand**." },
+  { match: /(three|3d|webgl|r3f|drei)/i, answer: "Three.js, React Three Fiber, and Drei are demonstrated as a **creative engineering capability** in this portfolio (interactive 3D hero, tech constellation, and WebGL lab)." },
+  { match: /(skill|stack|tech|tools|ai)/i, answer: "**Frontend:** React.js, Next.js, TypeScript, Material UI, shadcn/ui, Tailwind CSS, Zustand, GSAP, Lottie, SVG/CSS. **AI Workflow:** Claude, ChatGPT, GitHub Copilot, Figma MCP Server." },
+  { match: /(brand|client|company|worked|project)/i, answer: "Shipped for **Godrej, Kotak Investment Banking, Tata Chemicals, Shapoorji Pallonji, Rustomjee, VIP Bags, RMZ, Yes Bank, AU Bank** and more." },
+  { match: /(location|where|based|city|mumbai|india|remote)/i, answer: "Based in **Mumbai, India (IST)** — open to remote and senior frontend roles." },
+  { match: /(education|degree|study|college|award|kyoorius)/i, answer: "**B.Sc. Information Technology** from Mumbai University (2015), and **Kyoorius Design Award 2023 – Team Contribution** at Bombay Design Centre." },
   { match: /(language|speak)/i, answer: "English, Hindi, Marathi." },
-  { match: /(hi|hello|hey|yo)\b/i, answer: "Hey! 👋 Ask me about Jwala's experience, stack, brands he's shipped, or availability." },
+  { match: /(hi|hello|hey|yo)\b/i, answer: "Hey! Ask me about Jwala's 10 years of experience, React/Next.js stack, enterprise clients, or availability." },
 ];
 
 function offlineAnswer(q: string): string {

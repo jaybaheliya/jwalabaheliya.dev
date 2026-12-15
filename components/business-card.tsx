@@ -55,21 +55,22 @@ export function BusinessCard() {
         >
           {/* Front */}
           <div
-            className="absolute inset-0 rounded-2xl p-5 flex flex-col justify-between"
+            className="absolute inset-0 flex flex-col justify-between rounded-2xl border border-border/70 p-5"
             style={{
               backfaceVisibility: "hidden",
-              background: "linear-gradient(135deg, hsl(var(--foreground)), color-mix(in oklab, hsl(var(--foreground)) 70%, hsl(var(--accent))))",
-              color: "hsl(var(--background))",
-              boxShadow: "0 20px 60px -20px color-mix(in oklab, hsl(var(--accent)) 60%, transparent)",
+              background:
+                "linear-gradient(135deg, var(--card), color-mix(in oklab, var(--card) 72%, var(--accent)))",
+              color: "var(--foreground)",
+              boxShadow: "0 20px 60px -24px color-mix(in oklab, var(--accent) 45%, transparent)",
             }}
           >
             <div className="flex items-center justify-between">
-              <div className="font-display text-2xl font-bold tracking-tight">JB</div>
-              <div className="text-[10px] font-mono uppercase tracking-widest opacity-70">v-card · 2026</div>
+              <div className="font-display text-2xl font-bold tracking-tight text-accent">JB</div>
+              <div className="font-mono text-[10px] uppercase tracking-widest opacity-70">v-card · 2026</div>
             </div>
             <div>
               <div className="font-display text-xl font-bold leading-tight">Jwala Baheliya</div>
-              <div className="text-xs font-mono opacity-80 mt-1">Senior Frontend Developer · Mumbai</div>
+              <div className="mt-1 font-mono text-xs opacity-80">Senior Frontend Developer · 10 Yrs · Mumbai</div>
             </div>
           </div>
           {/* Back */}

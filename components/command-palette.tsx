@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { applyMode, getSavedMode } from "./theme-switcher";
+import { downloadResumePdf } from "@/lib/download-resume-pdf";
 
 /**
  * Command palette.
@@ -34,9 +35,12 @@ export function CommandPalette() {
 
   const actions = useMemo<Action[]>(() => {
     const nav: Action[] = [
-      { id: "nav-top", group: "Navigate", label: "Jump to top", hint: "G T", run: () => window.scrollTo({ top: 0, behavior: "smooth" }) },
+      { id: "nav-top", group: "Navigate", label: "Jump to Hero", hint: "G H", run: () => window.scrollTo({ top: 0, behavior: "smooth" }) },
       { id: "nav-about", group: "Navigate", label: "Jump to About", hint: "G A", run: () => scrollTo("about") },
+      { id: "nav-expertise", group: "Navigate", label: "Jump to Expertise & 3D Stack", hint: "G E", run: () => scrollTo("expertise") },
+      { id: "nav-experience", group: "Navigate", label: "Jump to Career Timeline", hint: "G T", run: () => scrollTo("experience") },
       { id: "nav-work", group: "Navigate", label: "Jump to Selected Work", hint: "G W", run: () => scrollTo("work") },
+      { id: "nav-lab", group: "Navigate", label: "Jump to Creative Engineering Lab", hint: "G L", run: () => scrollTo("creative-lab") },
       { id: "nav-contact", group: "Navigate", label: "Jump to Contact", hint: "G C", run: () => scrollTo("contact") },
     ];
     const contact: Action[] = [
@@ -55,9 +59,22 @@ export function CommandPalette() {
           }
         },
       },
-      { id: "mail", group: "Contact", label: "Send an email", run: () => (window.location.href = `mailto:${EMAIL}`) },
-      { id: "linkedin", group: "Contact", label: "Open LinkedIn", run: () => window.open("https://www.linkedin.com/in/jwala-baheliya-a82a5411b", "_blank", "noopener") },
-      { id: "resume", group: "Contact", label: "Download resume (PDF)", run: () => window.print() },
+      { id: "mail", group: "Contact", label: "Send an email", run: () => { window.location.href = `mailto:${EMAIL}`; } },
+      { id: "linkedin", group: "Contact", label: "Open LinkedIn", run: () => { window.open("https://www.linkedin.com/in/jwala-baheliya-a82a5411b/", "_blank", "noopener"); } },
+      { id: "github", group: "Contact", label: "Open GitHub", run: () => { window.open("https://github.com/jaybaheliya", "_blank", "noopener"); } },
+      {
+        id: "resume",
+        group: "Contact",
+        label: "Download resume (PDF)",
+        run: async () => {
+          try {
+            await downloadResumePdf();
+            toast.success("Resume PDF downloaded");
+          } catch {
+            window.location.href = "/resume";
+          }
+        },
+      },
     ];
     const themes: Action[] = [
       {

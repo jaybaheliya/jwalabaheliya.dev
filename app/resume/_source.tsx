@@ -1,25 +1,47 @@
 "use client";
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { downloadResumePdf } from "@/lib/download-resume-pdf";
 
 function ResumePage() {
+  const [downloading, setDownloading] = useState(false);
   useEffect(() => {
     document.documentElement.classList.add("resume-print");
     return () => document.documentElement.classList.remove("resume-print");
   }, []);
 
+  const handleDownloadPdf = async () => {
+    try {
+      setDownloading(true);
+      await downloadResumePdf();
+    } finally {
+      setDownloading(false);
+    }
+  };
+
   return (
     <main className="mx-auto max-w-[840px] bg-white px-5 sm:px-7 py-5 text-neutral-900 print:max-w-none print:p-0">
-      <div className="mb-4 flex items-start justify-between gap-6 border-b border-neutral-300 pb-4 print:hidden">
+      <div className="mb-4 flex items-start justify-between gap-4 border-b border-neutral-300 pb-4 print:hidden">
         <Link href="/" className="text-xs uppercase tracking-widest text-neutral-500 hover:text-neutral-900">
           {"<- Portfolio"}
         </Link>
-        <button
-          onClick={() => window.print()}
-          className="rounded-full bg-neutral-900 px-4 py-2 text-xs font-medium uppercase tracking-widest text-white hover:bg-neutral-700"
-        >
-          Print / Save PDF
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleDownloadPdf}
+            disabled={downloading}
+            className="rounded-full border border-neutral-900 px-4 py-2 text-xs font-medium uppercase tracking-widest text-neutral-900 hover:bg-neutral-100"
+          >
+            {downloading ? "Generating..." : "Download PDF"}
+          </button>
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="rounded-full bg-neutral-900 px-4 py-2 text-xs font-medium uppercase tracking-widest text-white hover:bg-neutral-700"
+          >
+            Print / Save PDF
+          </button>
+        </div>
       </div>
 
       <header className="mb-3.5">
@@ -27,7 +49,7 @@ function ResumePage() {
           <h1 className="font-display text-3xl font-bold tracking-tight">Jwala Baheliya</h1>
           <span className="font-mono text-lg text-neutral-400">&lt;/&gt;</span>
         </div>
-        <p className="mt-0.5 text-[15px] font-medium text-neutral-800">Senior Frontend Developer · 8+ years</p>
+        <p className="mt-0.5 text-[15px] font-medium text-neutral-800">Senior Frontend Developer · React.js · Next.js · UI Engineer · 10 Years</p>
         <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[12px] text-neutral-600">
           <span>Mumbai, India</span>
           <span className="text-neutral-300">•</span>
@@ -58,14 +80,14 @@ function ResumePage() {
 
       <Section title="Summary">
         <p className="text-[13px] leading-relaxed text-neutral-800">
-          Senior Frontend Developer with 8+ years of experience building responsive, accessible, and high-performance web applications. Proficient in HTML5, CSS3, SCSS, JavaScript, React.js, Next.js, and TypeScript, with expertise in Figma-to-code, reusable components, REST API integration, Core Web Vitals, and cross-browser compatibility. Experienced in collaborating with design and backend teams to deliver scalable enterprise solutions.
+          Frontend Developer specializing in React.js, Next.js and TypeScript, with 10 years of experience building responsive, accessible and high-performance web applications for enterprise brands. Proficient in HTML5, CSS3, SCSS, Material UI, shadcn/ui, Tailwind CSS, Zustand, GSAP, Lottie, Figma-to-code, Core Web Vitals, and cross-browser compatibility.
         </p>
       </Section>
 
       <Section title="Technical Skills">
         <div className="space-y-1.5">
-          <SkillRow label="Frontend & Frameworks" items="HTML5, CSS3, SCSS / Sass, JavaScript (ES6+), TypeScript, React.js, Next.js, Tailwind CSS, Bootstrap, jQuery, Shopify Liquid" />
-          <SkillRow label="Motion & Animation" items="GSAP (ScrollTrigger), Lottie, SVG & CSS Animations, Micro-interactions" />
+          <SkillRow label="Frontend & Frameworks" items="HTML5, CSS3, SCSS / Sass, JavaScript (ES6+), TypeScript, React.js, Next.js, Material UI, shadcn/ui, Tailwind CSS, Zustand, Bootstrap, jQuery, Shopify Liquid" />
+          <SkillRow label="Motion & Creative" items="GSAP (ScrollTrigger), Lottie, SVG & CSS Animations, Micro-interactions, Three.js / React Three Fiber (Portfolio Creative Engineering)" />
           <SkillRow label="Architecture & Web Vitals" items="Component Architecture, Responsive Web Design, Web Performance Optimization, Core Web Vitals, Web Accessibility (WCAG), RESTful APIs, Cross-Browser Compatibility, BEM Methodology" />
           <SkillRow label="Design & Prototyping" items="Figma, Adobe XD, Adobe Photoshop, Adobe Illustrator, Design Systems, Pixel-Perfect UI Implementation" />
           <SkillRow label="Developer Tools" items="Git, GitHub, Vite, Webpack, npm, Chrome DevTools, FileZilla, PuTTY" />

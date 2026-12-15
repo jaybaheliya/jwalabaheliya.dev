@@ -9,14 +9,16 @@ export function PerfPanel() {
   const [open, setOpen] = useState(false);
   const [fps, setFps] = useState(0);
   const [avg, setAvg] = useState(0);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [isTouch, setIsTouch] = useState(false);
   const rafRef = useRef(0);
   const samplesRef = useRef<number[]>([]);
 
-  const reducedMotion =
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const isTouch =
-    typeof window !== "undefined" && window.matchMedia("(hover: none)").matches;
+  useEffect(() => {
+    setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    setIsTouch(window.matchMedia("(hover: none)").matches);
+  }, []);
+
   const lenisActive = !reducedMotion && !isTouch;
 
   useEffect(() => {

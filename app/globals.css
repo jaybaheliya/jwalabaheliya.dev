@@ -67,41 +67,42 @@ html, body { overflow-x: hidden; }
 }
 
 :root {
-  --radius: 0.375rem;
-  /* Dark dev portfolio palette — deep charcoal + electric lime */
-  --background: oklch(0.12 0.015 260);
-  --foreground: oklch(0.95 0.01 90);
-  --card: oklch(0.16 0.018 260);
-  --card-foreground: oklch(0.95 0.01 90);
-  --popover: oklch(0.16 0.018 260);
-  --popover-foreground: oklch(0.95 0.01 90);
-  --primary: oklch(0.95 0.01 90);
-  --primary-foreground: oklch(0.12 0.015 260);
-  --secondary: oklch(0.18 0.015 260);
+  --radius: 0.5rem;
+  /* Editorial obsidian dark palette — deep architectural charcoal + luminous warm amber + cool cyan */
+  --background: oklch(0.105 0.014 264);
+  --foreground: oklch(0.955 0.008 90);
+  --card: oklch(0.145 0.016 264);
+  --card-foreground: oklch(0.955 0.008 90);
+  --popover: oklch(0.145 0.016 264);
+  --popover-foreground: oklch(0.955 0.008 90);
+  --primary: oklch(0.955 0.008 90);
+  --primary-foreground: oklch(0.105 0.014 264);
+  --secondary: oklch(0.18 0.015 264);
   --secondary-foreground: oklch(0.9 0.01 90);
-  --muted: oklch(0.2 0.01 260);
-  --muted-foreground: oklch(0.6 0.01 260);
-  /* Warm amber — distinctive, high-contrast on charcoal */
-  --accent: oklch(0.82 0.17 75);
-  --accent-foreground: oklch(0.14 0.02 60);
+  --muted: oklch(0.19 0.012 264);
+  --muted-foreground: oklch(0.65 0.014 260);
+  /* Luminous warm gold/amber accent — crisp contrast on obsidian */
+  --accent: oklch(0.82 0.165 78);
+  --accent-secondary: oklch(0.76 0.14 215);
+  --accent-foreground: oklch(0.12 0.02 65);
   --destructive: oklch(0.65 0.22 25);
   --destructive-foreground: oklch(0.98 0.005 25);
-  --border: oklch(0.25 0.012 260);
-  --input: oklch(0.22 0.012 260);
-  --ring: oklch(0.82 0.17 75);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
+  --border: oklch(0.24 0.014 264);
+  --input: oklch(0.21 0.014 264);
+  --ring: oklch(0.82 0.165 78);
+  --chart-1: oklch(0.82 0.165 78);
+  --chart-2: oklch(0.76 0.14 215);
+  --chart-3: oklch(0.68 0.16 155);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --sidebar: oklch(0.13 0.014 264);
+  --sidebar-foreground: oklch(0.955 0.008 90);
+  --sidebar-primary: oklch(0.82 0.165 78);
+  --sidebar-primary-foreground: oklch(0.12 0.02 65);
+  --sidebar-accent: oklch(0.19 0.014 264);
+  --sidebar-accent-foreground: oklch(0.955 0.008 90);
+  --sidebar-border: oklch(0.24 0.014 264);
+  --sidebar-ring: oklch(0.82 0.165 78);
 
   --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -123,6 +124,7 @@ html, body { overflow-x: hidden; }
   --muted: oklch(0.94 0.005 260);
   --muted-foreground: oklch(0.45 0.01 260);
   --accent: oklch(0.55 0.18 250);
+  --accent-secondary: oklch(0.52 0.16 205);
   --accent-foreground: oklch(0.985 0.003 260);
   --border: oklch(0.88 0.008 260);
   --input: oklch(0.9 0.008 260);
