@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { applyMode, getSavedMode } from "./theme-switcher";
+import { downloadResumePdf } from "@/lib/download-resume-pdf";
 
 /**
  * Command palette.
@@ -34,9 +35,12 @@ export function CommandPalette() {
 
   const actions = useMemo<Action[]>(() => {
     const nav: Action[] = [
-      { id: "nav-top", group: "Navigate", label: "Jump to top", hint: "G T", run: () => window.scrollTo({ top: 0, behavior: "smooth" }) },
+      { id: "nav-top", group: "Navigate", label: "Jump to Hero", hint: "G H", run: () => window.scrollTo({ top: 0, behavior: "smooth" }) },
       { id: "nav-about", group: "Navigate", label: "Jump to About", hint: "G A", run: () => scrollTo("about") },
+      { id: "nav-expertise", group: "Navigate", label: "Jump to Expertise & 3D Stack", hint: "G E", run: () => scrollTo("expertise") },
+      { id: "nav-experience", group: "Navigate", label: "Jump to Career Timeline", hint: "G T", run: () => scrollTo("experience") },
       { id: "nav-work", group: "Navigate", label: "Jump to Selected Work", hint: "G W", run: () => scrollTo("work") },
+      { id: "nav-lab", group: "Navigate", label: "Jump to Creative Engineering Lab", hint: "G L", run: () => scrollTo("creative-lab") },
       { id: "nav-contact", group: "Navigate", label: "Jump to Contact", hint: "G C", run: () => scrollTo("contact") },
     ];
     const contact: Action[] = [
@@ -55,9 +59,22 @@ export function CommandPalette() {
           }
         },
       },
-      { id: "mail", group: "Contact", label: "Send an email", run: () => (window.location.href = `mailto:${EMAIL}`) },
-      { id: "linkedin", group: "Contact", label: "Open LinkedIn", run: () => window.open("https://www.linkedin.com/in/jwala-baheliya-a82a5411b", "_blank", "noopener") },
-      { id: "resume", group: "Contact", label: "Download resume (PDF)", run: () => window.print() },
+      { id: "mail", group: "Contact", label: "Send an email", run: () => { window.location.href = `mailto:${EMAIL}`; } },
+      { id: "linkedin", group: "Contact", label: "Open LinkedIn", run: () => { window.open("https://www.linkedin.com/in/jwala-baheliya-a82a5411b/", "_blank", "noopener"); } },
+      { id: "github", group: "Contact", label: "Open GitHub", run: () => { window.open("https://github.com/jaybaheliya", "_blank", "noopener"); } },
+      {
+        id: "resume",
+        group: "Contact",
+        label: "Download resume (PDF)",
+        run: async () => {
+          try {
+            await downloadResumePdf();
+            toast.success("Resume PDF downloaded");
+          } catch {
+            window.location.href = "/resume";
+          }
+        },
+      },
     ];
     const themes: Action[] = [
       {
@@ -93,6 +110,17 @@ export function CommandPalette() {
       },
     ];
     const util: Action[] = [
+      {
+        id: "jarvis-hud",
+        group: "Utility",
+        label: "Toggle J.A.R.V.I.S. HUD",
+        hint: "J",
+        keywords: "jarvis hud hologram visor",
+        run: () => {
+          window.dispatchEvent(new CustomEvent("jb:toggle-jarvis"));
+          toast.success("J.A.R.V.I.S. HUD toggled");
+        },
+      },
       { id: "reload", group: "Utility", label: "Reload page", run: () => window.location.reload() },
     ];
 
@@ -154,7 +182,7 @@ export function CommandPalette() {
       <button
         onClick={() => setOpen(true)}
         aria-label="Open command palette"
-        className="fixed bottom-[calc(env(safe-area-inset-bottom,0px)+6.4rem)] left-1/2 z-[55] flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-border bg-background/88 px-3 py-1.5 shadow-lg backdrop-blur-md transition-colors hover:border-foreground hover:text-foreground sm:bottom-4"
+        className="fixed bottom-4 left-1/2 z-[55] hidden -translate-x-1/2 items-center gap-1.5 rounded-full border border-border bg-background/88 px-3 py-2 shadow-lg backdrop-blur-md transition-colors hover:border-foreground hover:text-foreground xl:flex"
       >
         <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground sm:hidden">Command</span>
         <span className="hidden font-mono text-[11px] uppercase tracking-widest text-muted-foreground sm:inline">Press</span>

@@ -1405,7 +1405,7 @@ scrambleButton?.addEventListener("click", runScramble);`,
   },
   "Read More Toggle": {
     html: `<p id="readMoreText" class="read-more-text">
-  Frontend developer with 8+ years of experience crafting production-ready interfaces for large brands.
+  Frontend developer with 10 years of experience crafting production-ready interfaces for large brands.
 </p>
 <button id="readMoreButton" type="button">Read more</button>`,
     css: `.read-more-text {
@@ -1413,7 +1413,7 @@ scrambleButton?.addEventListener("click", runScramble);`,
 }`,
     js: `const readMoreText = document.querySelector("#readMoreText");
 const readMoreButton = document.querySelector("#readMoreButton");
-const shortText = "Frontend developer with 8+ years of experience crafting production-ready interfaces for large brands.";
+const shortText = "Frontend developer with 10 years of experience crafting production-ready interfaces for large brands.";
 const longText = shortText + " Strong in performance, accessibility, design systems, and smooth interactions.";
 let isExpanded = false;
 

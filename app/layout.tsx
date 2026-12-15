@@ -11,14 +11,14 @@ import { LenisScroll } from "./_providers";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://jwalabaheliya-dev.vercel.app"),
-  title: "Jwala Baheliya — Senior Frontend Developer",
+  title: "Jwala Baheliya — Senior Frontend Developer | React.js | Next.js | UI Engineer",
   description:
-    "Senior frontend developer, 8+ years crafting interfaces for Rustomjee, Godrej, Kotak, Tata, Shapoorji Pallonji and other world-class brands.",
+    "Senior Frontend Developer with 10 years of experience in HTML5, CSS3, SCSS & JavaScript ES6+ and 2 years in React.js & Next.js, building responsive, accessible enterprise web applications.",
   authors: [{ name: "Jwala Baheliya" }],
   openGraph: {
-    title: "Jwala Baheliya — Senior Frontend Developer",
+    title: "Jwala Baheliya — Senior Frontend Developer | 10 Yrs UI/JS · 2 Yrs React/Next.js",
     description:
-      "8+ years shipping premium interfaces for Rustomjee, Godrej, Kotak, Tata, Shapoorji Pallonji and more.",
+      "10 years in HTML/CSS/SCSS/JS and 2 years in React.js & Next.js shipping interfaces for Rustomjee, Godrej, Kotak, Tata Chemicals, Shapoorji Pallonji, VIP Bags and more.",
     type: "website",
     images: ["/jwala-baheliya.jpg"],
   },
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="light">
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -46,7 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <CommandPalette />
         <AskResume />
         <Konami />
-        <Toaster position="bottom-right" richColors closeButton theme="light" />
+        <Toaster position="bottom-right" richColors closeButton />
       </body>
     </html>
   );
