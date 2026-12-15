@@ -117,18 +117,20 @@ export function JarvisHud() {
     let ry = my;
     let raf = 0;
 
-    const onMove = (e: MouseEvent) => {
+    const onMove = (e: PointerEvent) => {
       mx = e.clientX;
       my = e.clientY;
       setCoords({ x: Math.round(e.clientX), y: Math.round(e.clientY) });
     };
 
     const onPointerDown = (e: PointerEvent) => {
+      mx = e.clientX;
+      my = e.clientY;
       const id = Date.now() + Math.random();
       setPulses((prev) => [...prev.slice(-3), { id, x: e.clientX, y: e.clientY }]);
       window.setTimeout(() => {
         setPulses((prev) => prev.filter((p) => p.id !== id));
-      }, 550);
+      }, 520);
     };
 
     const onScroll = () => {
@@ -158,14 +160,14 @@ export function JarvisHud() {
 
     onScroll();
     raf = requestAnimationFrame(tick);
-    window.addEventListener("mousemove", onMove, { passive: true });
-    window.addEventListener("pointerdown", onPointerDown, { passive: true });
+    window.addEventListener("pointermove", onMove, { passive: true, capture: true });
+    window.addEventListener("pointerdown", onPointerDown, { passive: true, capture: true });
     window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("mousemove", onMove);
-      window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("pointermove", onMove, true);
+      window.removeEventListener("pointerdown", onPointerDown, true);
       window.removeEventListener("scroll", onScroll);
     };
   }, [visor]);
@@ -412,8 +414,12 @@ export function JarvisHud() {
           {pulses.map((p) => (
             <div
               key={p.id}
-              className="fixed left-0 top-0 -ml-7 -mt-7 h-14 w-14 animate-ping rounded-full border border-sky-400/70"
-              style={{ transform: `translate3d(${p.x}px, ${p.y}px, 0)` }}
+              className="fixed h-12 w-12 rounded-full border border-sky-400/80"
+              style={{
+                left: `${p.x}px`,
+                top: `${p.y}px`,
+                animation: "jarvis-pulse 520ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards",
+              }}
             />
           ))}
         </div>
