@@ -22,7 +22,7 @@ export function CustomCursor() {
     let ry = my;
     let raf = 0;
 
-    const onMove = (e: MouseEvent) => {
+    const onMove = (e: PointerEvent) => {
       mx = e.clientX;
       my = e.clientY;
       if (dotRef.current) {
@@ -38,12 +38,16 @@ export function CustomCursor() {
       }
     };
 
-    const onDown = () => setPressed(true);
+    const onDown = (e: PointerEvent) => {
+      mx = e.clientX;
+      my = e.clientY;
+      setPressed(true);
+    };
     const onUp = () => setPressed(false);
 
     const tick = () => {
-      rx += (mx - rx) * 0.18;
-      ry += (my - ry) * 0.18;
+      rx += (mx - rx) * 0.28;
+      ry += (my - ry) * 0.28;
       if (ringRef.current) {
         ringRef.current.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
       }
@@ -51,15 +55,15 @@ export function CustomCursor() {
     };
     raf = requestAnimationFrame(tick);
 
-    window.addEventListener("mousemove", onMove, { passive: true });
-    window.addEventListener("mousedown", onDown, { passive: true });
-    window.addEventListener("mouseup", onUp, { passive: true });
+    window.addEventListener("pointermove", onMove, { passive: true, capture: true });
+    window.addEventListener("pointerdown", onDown, { passive: true, capture: true });
+    window.addEventListener("pointerup", onUp, { passive: true, capture: true });
 
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("mousemove", onMove);
-      window.removeEventListener("mousedown", onDown);
-      window.removeEventListener("mouseup", onUp);
+      window.removeEventListener("pointermove", onMove, true);
+      window.removeEventListener("pointerdown", onDown, true);
+      window.removeEventListener("pointerup", onUp, true);
     };
   }, []);
 
@@ -74,12 +78,14 @@ export function CustomCursor() {
 
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-[90] print:hidden">
-      <div
-        ref={ringRef}
-        className={`fixed left-0 top-0 rounded-full border transition-[width,height,margin,border-color,background-color] duration-200 ease-out ${sizeClass} ${
-          pressed ? "scale-75" : "scale-100"
-        }`}
-      />
+      {/* Outer wrapper owns ONLY translate3d; inner ring owns scale so transforms never collide */}
+      <div ref={ringRef} className="fixed left-0 top-0">
+        <div
+          className={`rounded-full border transition-[width,height,margin,border-color,background-color,transform] duration-200 ease-out ${sizeClass} ${
+            pressed ? "scale-75" : "scale-100"
+          }`}
+        />
+      </div>
       <div
         ref={dotRef}
         className={`fixed left-0 top-0 -ml-1 -mt-1 h-2 w-2 rounded-full transition-colors duration-150 ${
