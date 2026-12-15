@@ -16,11 +16,11 @@ const SUGGESTIONS = [
 // so the chat still works when LOVABLE_API_KEY is out of credits or the
 // gateway is unreachable.
 const FACTS: { match: RegExp; answer: string }[] = [
-  { match: /(experience|years|how long)/i, answer: "Jwala has **10 years** of frontend experience (since July 2016) — currently at Bombay Design Centre, previously HRMantra Software Pvt Ltd and Technofra Pvt Ltd." },
+  { match: /(experience|years|how long)/i, answer: "Jwala has **10 years** of frontend experience in **HTML5, CSS3, SCSS & JavaScript** (since July 2016) and **2 years** of production experience in **React.js & Next.js** — currently at Bombay Design Centre, previously HRMantra and Technofra." },
   { match: /(hire|available|availability|open to|freelance|contract|join)/i, answer: "**Yes — open to Senior Frontend, React, Next.js & UI Engineer roles.** Based in Mumbai, India (IST). Reach him at **jaybaheliya@gmail.com**." },
   { match: /(contact|email|reach|phone|github|linkedin)/i, answer: "Email: **jaybaheliya@gmail.com** · GitHub: **github.com/jaybaheliya** · LinkedIn: **jwala-baheliya-a82a5411b**." },
-  { match: /(next\.?js|nextjs)/i, answer: "Yes — Next.js and React.js with TypeScript are central to his stack alongside Material UI, shadcn/ui, Tailwind CSS, and Zustand." },
-  { match: /(react|typescript|ts\b)/i, answer: "Core production stack: **React.js, Next.js, TypeScript, JavaScript ES6+, HTML5, CSS3, SCSS, Material UI, shadcn/ui, Tailwind CSS, Zustand**." },
+  { match: /(next\.?js|nextjs)/i, answer: "Yes — Jwala has **2 years** of production experience with Next.js and React.js alongside TypeScript, Material UI, shadcn/ui, Tailwind CSS, and Zustand, backed by 10 years of core HTML/CSS/SCSS/JS." },
+  { match: /(react|typescript|ts\b)/i, answer: "Jwala has **2 years** of React.js & Next.js production experience (with TypeScript, Tailwind, Material UI, shadcn/ui, Zustand) built on **10 years** of HTML5, CSS3, SCSS & JavaScript ES6+ mastery." },
   { match: /(three|3d|webgl|r3f|drei)/i, answer: "Three.js, React Three Fiber, and Drei are demonstrated as a **creative engineering capability** in this portfolio (interactive 3D hero, tech constellation, and WebGL lab)." },
   { match: /(skill|stack|tech|tools|ai)/i, answer: "**Frontend:** React.js, Next.js, TypeScript, Material UI, shadcn/ui, Tailwind CSS, Zustand, GSAP, Lottie, SVG/CSS. **AI Workflow:** Claude, ChatGPT, GitHub Copilot, Figma MCP Server." },
   { match: /(brand|client|company|worked|project)/i, answer: "Shipped for **Godrej, Kotak Investment Banking, Tata Chemicals, Shapoorji Pallonji, Rustomjee, VIP Bags, RMZ, Yes Bank, AU Bank** and more." },
@@ -53,6 +53,12 @@ export function AskResume() {
     if (open) setTimeout(() => inputRef.current?.focus(), 50);
   }, [open]);
 
+  useEffect(() => {
+    const onOpen = () => setOpen(true);
+    window.addEventListener("jb:open-ask-resume", onOpen);
+    return () => window.removeEventListener("jb:open-ask-resume", onOpen);
+  }, []);
+
   async function send(text: string) {
     const q = text.trim();
     if (!q || loading) return;
@@ -84,7 +90,7 @@ export function AskResume() {
       <button
         onClick={() => setOpen(true)}
         aria-label="Ask my resume"
-        className="fixed bottom-4 right-4 z-[60] h-12 pl-1.5 pr-2 sm:pr-4 rounded-full border border-border bg-background/90 backdrop-blur-xl shadow-xl flex items-center gap-2 hover:scale-105 active:scale-95 transition-transform group max-w-[calc(100vw-5rem)]"
+        className="fixed bottom-4 right-4 z-[60] hidden h-12 pl-1.5 pr-4 rounded-full border border-border bg-background/90 backdrop-blur-xl shadow-xl md:flex items-center gap-2 hover:scale-105 active:scale-95 transition-transform group"
         style={{ boxShadow: "0 12px 40px -10px color-mix(in oklab, var(--accent) 70%, transparent)" }}
       >
         <span className="relative h-9 w-9 rounded-full bg-accent text-accent-foreground flex items-center justify-center">

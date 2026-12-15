@@ -2,6 +2,8 @@
 
 import { CursorGlow } from "@/components/cursor-glow";
 import { CustomCursor } from "@/components/custom-cursor";
+import { JarvisHud } from "@/components/jarvis-hud";
+import { MobileAppDock } from "@/components/portfolio/mobile-app-dock";
 import { NavHeader } from "@/components/portfolio/nav-header";
 import { HeroSection } from "@/components/portfolio/hero-section";
 import { AboutSection, ExpertiseSection } from "@/components/portfolio/about-expertise";
@@ -38,6 +40,8 @@ export default function PortfolioPage() {
       <ScrollProgressBar />
       <CursorGlow />
       <CustomCursor />
+      <JarvisHud />
+      <MobileAppDock />
     </main>
   );
 }

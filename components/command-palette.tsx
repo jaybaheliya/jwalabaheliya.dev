@@ -110,6 +110,17 @@ export function CommandPalette() {
       },
     ];
     const util: Action[] = [
+      {
+        id: "jarvis-hud",
+        group: "Utility",
+        label: "Toggle J.A.R.V.I.S. HUD",
+        hint: "J",
+        keywords: "jarvis hud hologram visor",
+        run: () => {
+          window.dispatchEvent(new CustomEvent("jb:toggle-jarvis"));
+          toast.success("J.A.R.V.I.S. HUD toggled");
+        },
+      },
       { id: "reload", group: "Utility", label: "Reload page", run: () => window.location.reload() },
     ];
 
@@ -171,7 +182,7 @@ export function CommandPalette() {
       <button
         onClick={() => setOpen(true)}
         aria-label="Open command palette"
-        className="fixed bottom-[calc(env(safe-area-inset-bottom,0px)+6.4rem)] left-1/2 z-[55] flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-border bg-background/88 px-3 py-1.5 shadow-lg backdrop-blur-md transition-colors hover:border-foreground hover:text-foreground sm:bottom-4"
+        className="fixed bottom-4 left-1/2 z-[55] hidden -translate-x-1/2 items-center gap-1.5 rounded-full border border-border bg-background/88 px-3 py-2 shadow-lg backdrop-blur-md transition-colors hover:border-foreground hover:text-foreground xl:flex"
       >
         <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground sm:hidden">Command</span>
         <span className="hidden font-mono text-[11px] uppercase tracking-widest text-muted-foreground sm:inline">Press</span>

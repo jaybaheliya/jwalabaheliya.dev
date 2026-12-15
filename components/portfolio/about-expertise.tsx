@@ -7,13 +7,15 @@ import { CORE_TECHNOLOGIES, PROFILE, SKILL_GROUPS } from "@/lib/resume-data";
 import { GithubStats } from "@/components/github-stats";
 import { GsapReveal, SectionHeader } from "./section-shell";
 
+import { ORBIT_DEFS, PLANET_META } from "@/components/three/tech-constellation";
+
 const TechConstellation = dynamic(
   () => import("@/components/three/tech-constellation").then((m) => m.TechConstellation),
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-[360px] w-full items-center justify-center rounded-3xl border border-border/70 bg-card/50 font-mono text-xs uppercase tracking-widest text-muted-foreground sm:h-[430px]">
-        Loading 3D Stack Constellation...
+      <div className="flex h-[430px] w-full items-center justify-center rounded-3xl border border-slate-800/80 bg-[#03060f] font-mono text-xs uppercase tracking-widest text-slate-400 sm:h-[490px]">
+        Initializing NASA Stack Orrery...
       </div>
     ),
   },
@@ -111,10 +113,10 @@ export function AboutSection() {
           <div className="space-y-8">
             <GsapReveal className="grid gap-6 text-base leading-relaxed text-foreground/90 md:grid-cols-2 md:text-[17px]">
               <p>
-                Over the past <strong className="text-foreground">10 years</strong> (since July 2016), I have evolved from building responsive multi-device interfaces at Technofra and leading enterprise SaaS UI workflows at HRMantra (serving 250K+ active employees) to engineering high-craft digital platforms at <strong className="text-foreground">Bombay Design Centre</strong>.
+                Over the past <strong className="text-foreground">10 years</strong> (since July 2016), I have built deep mastery in <strong className="text-foreground">HTML5, CSS3, SCSS, and JavaScript ES6+</strong>—starting at Technofra, leading enterprise SaaS UI workflows at HRMantra (250K+ active employees), and shipping flagship brand platforms at <strong className="text-foreground">Bombay Design Centre</strong>.
               </p>
               <p>
-                My strength sits at the intersection of <strong className="text-foreground">UI engineering and frontend architecture</strong>: partnering closely with designers and backend teams to turn Figma and Adobe XD systems into accessible, maintainable React.js, Next.js, and TypeScript applications that ship cleanly and convert.
+                Over the last <strong className="text-foreground">2 years</strong>, I have paired those 10-year UI foundations with production <strong className="text-foreground">React.js, Next.js, and TypeScript</strong> engineering—translating Figma and Adobe XD systems into accessible, maintainable interfaces with 90+ Lighthouse performance.
               </p>
             </GsapReveal>
 
@@ -149,6 +151,8 @@ export function ExpertiseSection() {
   const [selectedTech, setSelectedTech] = useState<string>(CORE_TECHNOLOGIES[0].name);
   const activeTech =
     CORE_TECHNOLOGIES.find((t) => t.name === selectedTech) ?? CORE_TECHNOLOGIES[0];
+  const activePlanetMeta = PLANET_META[activeTech.name];
+  const activeOrbit = ORBIT_DEFS[activePlanetMeta?.orbitIdx ?? 0];
 
   return (
     <section id="expertise" className="border-b border-border/50 py-20 md:py-28">
@@ -159,56 +163,73 @@ export function ExpertiseSection() {
             eyebrow="Expertise & Stack"
             title="Interactive technology architecture across"
             accentWord="10 years of craft."
-            subtitle="Explore the 3D technology constellation or select any capability below to inspect how it fits into my production and creative workflow."
+            subtitle="Explore the orbital stack orrery or lock onto any planetary node to inspect its production role and telemetry."
           />
         </GsapReveal>
 
-        {/* Interactive 3D Visualization + Inspector */}
-        <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-stretch">
+        {/* Unified Mission Control Console: NASA 3D Orrery + Telemetry Inspector */}
+        <div className="grid gap-5 lg:grid-cols-[1.22fr_0.78fr] lg:items-stretch">
           <GsapReveal data-cursor="canvas">
             <TechConstellation selectedName={selectedTech} onSelect={setSelectedTech} />
           </GsapReveal>
 
-          <GsapReveal delay={0.08} className="flex flex-col justify-between gap-5 rounded-3xl border border-border/70 bg-card/55 p-6 backdrop-blur-xl sm:p-7">
+          <GsapReveal
+            delay={0.08}
+            className="flex flex-col justify-between gap-5 rounded-3xl border border-slate-800/80 bg-[#070b14] p-6 text-slate-100 shadow-[0_24px_80px_-24px_rgba(2,6,23,0.9)] sm:p-7"
+          >
             <div>
               <div className="flex items-center justify-between gap-3">
-                <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-                  Selected Capability
+                <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.24em] text-sky-300">
+                  <span
+                    className="h-2 w-2 rounded-full"
+                    style={{
+                      backgroundColor: activePlanetMeta?.color ?? "#38bdf8",
+                      boxShadow: `0 0 10px ${activePlanetMeta?.color ?? "#38bdf8"}`,
+                    }}
+                  />
+                  Telemetry // Orbit 0{(activePlanetMeta?.orbitIdx ?? 0) + 1}
                 </span>
-                <span className="rounded-full border border-accent/40 bg-accent/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-accent">
+                <span className="rounded-full border border-amber-400/35 bg-amber-400/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-amber-300">
                   {activeTech.level}
                 </span>
               </div>
 
-              <h3 className="mt-3 font-display text-3xl font-bold tracking-tight text-foreground">
+              <h3 className="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
                 {activeTech.name}
               </h3>
-              <div className="mt-1 font-mono text-xs uppercase tracking-widest text-accent">
-                {activeTech.category}
+              <div className="mt-1 font-mono text-[11px] uppercase tracking-[0.22em] text-slate-400">
+                {activeTech.category} · {activeOrbit?.label ?? "Core Stack"} ·{" "}
+                {activeOrbit?.r.toFixed(2) ?? "1.50"} AU
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-[15px]">
                 {activeTech.detail}
               </p>
             </div>
 
             <div>
-              <div className="mb-2.5 font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
-                Quick Select Technology
+              <div className="mb-2.5 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-slate-400">
+                <span>Lock Planetary Target</span>
+                <span>{CORE_TECHNOLOGIES.length} Nodes</span>
               </div>
               <div className="flex flex-wrap gap-2">
                 {CORE_TECHNOLOGIES.map((tech) => {
                   const isActive = tech.name === selectedTech;
+                  const meta = PLANET_META[tech.name];
                   return (
                     <button
                       key={tech.name}
                       type="button"
                       onClick={() => setSelectedTech(tech.name)}
-                      className={`rounded-full border px-3 py-1.5 font-mono text-[11px] transition-all ${
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[11px] transition-all ${
                         isActive
-                          ? "border-accent bg-accent text-accent-foreground shadow-sm"
-                          : "border-border/70 bg-background/50 text-foreground/80 hover:border-accent/60 hover:text-foreground"
+                          ? "border-sky-400 bg-sky-400/15 text-sky-200 shadow-[0_0_14px_rgba(56,189,248,0.28)]"
+                          : "border-slate-800 bg-slate-900/75 text-slate-300 hover:border-slate-600 hover:text-white"
                       }`}
                     >
+                      <span
+                        className="h-1.5 w-1.5 rounded-full"
+                        style={{ backgroundColor: meta?.color ?? "#f5b041" }}
+                      />
                       {tech.name}
                     </button>
                   );
@@ -216,13 +237,9 @@ export function ExpertiseSection() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-border/60 bg-background/50 p-3.5 text-xs text-muted-foreground">
-              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-accent">
-                <Sparkles className="h-3.5 w-3.5" /> Transparency Note
-              </span>
-              <p className="mt-1 leading-relaxed">
-                Three.js, React Three Fiber, and Drei are creative engineering capabilities demonstrated through this portfolio; enterprise client production centers on React.js, Next.js, TypeScript, Material UI, shadcn/ui, Tailwind CSS, Zustand, GSAP, Lottie, HTML5, and SCSS.
-              </p>
+            <div className="border-t border-slate-800/80 pt-3.5 font-mono text-[10px] leading-relaxed text-slate-400">
+              <Sparkles className="mr-1.5 inline h-3 w-3 text-amber-400" />
+              Three.js / R3F is demonstrated here as creative R&amp;D; production enterprise stacks center on React, Next.js, TypeScript, MUI, shadcn/ui, Tailwind &amp; Zustand.
             </div>
           </GsapReveal>
         </div>

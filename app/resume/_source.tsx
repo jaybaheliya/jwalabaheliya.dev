@@ -49,7 +49,7 @@ function ResumePage() {
           <h1 className="font-display text-3xl font-bold tracking-tight">Jwala Baheliya</h1>
           <span className="font-mono text-lg text-neutral-400">&lt;/&gt;</span>
         </div>
-        <p className="mt-0.5 text-[15px] font-medium text-neutral-800">Senior Frontend Developer · React.js · Next.js · UI Engineer · 10 Years</p>
+        <p className="mt-0.5 text-[15px] font-medium text-neutral-800">Senior Frontend Developer · 10 Yrs HTML/CSS/SCSS/JS · 2 Yrs React &amp; Next.js</p>
         <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[12px] text-neutral-600">
           <span>Mumbai, India</span>
           <span className="text-neutral-300">•</span>
@@ -80,7 +80,7 @@ function ResumePage() {
 
       <Section title="Summary">
         <p className="text-[13px] leading-relaxed text-neutral-800">
-          Frontend Developer specializing in React.js, Next.js and TypeScript, with 10 years of experience building responsive, accessible and high-performance web applications for enterprise brands. Proficient in HTML5, CSS3, SCSS, Material UI, shadcn/ui, Tailwind CSS, Zustand, GSAP, Lottie, Figma-to-code, Core Web Vitals, and cross-browser compatibility.
+          Senior Frontend Developer with 10 years of experience in HTML5, CSS3, SCSS, and JavaScript ES6+ — including 2 years building responsive, accessible, and high-performance web applications with React.js, Next.js, and TypeScript for enterprise brands. Experienced in Material UI, shadcn/ui, Tailwind CSS, Zustand, GSAP, Lottie, Figma-to-code, Core Web Vitals, and cross-browser compatibility.
         </p>
       </Section>
 

@@ -126,11 +126,11 @@ function drawFrontCard(
   ctx.fillText("JB", avatarCx + 48, avatarCy + 66);
 
   ctx.fillStyle = "#94a3b8";
-  ctx.font = "600 24px monospace";
-  ctx.fillText("EXPERIENCE", 292, 286);
+  ctx.font = "600 22px monospace";
+  ctx.fillText("10 YRS UI/JS/SCSS · 2 YRS REACT/NEXT", 292, 294);
   ctx.fillStyle = "#ffffff";
-  ctx.font = "800 62px sans-serif";
-  ctx.fillText("10 YEARS", 292, 358);
+  ctx.font = "800 58px sans-serif";
+  ctx.fillText("10 YEARS", 292, 360);
   ctx.fillStyle = "#38bdf8";
   ctx.font = "500 24px monospace";
   ctx.fillText("2016 — PRESENT · MUMBAI", 292, 398);
@@ -406,8 +406,8 @@ function HangingLanyardRig({
   // Anchor on right half on desktop full-hero stage; centered on mobile/tablet
   const anchorX = isDesktopWide ? Math.min(viewport.width * 0.25, 3.1) : 0;
   const anchorY = viewport.height / 2 + 0.15;
-  const cardScale = isDesktopWide ? 0.82 : 0.78;
-  const restClaspY = isDesktopWide ? 1.1 : 1.02;
+  const cardScale = isDesktopWide ? 0.82 : Math.min(0.76, Math.max(0.62, viewport.width / 4.2));
+  const restClaspY = isDesktopWide ? 1.1 : 1.04;
   const segLength = Math.max(0.28, (anchorY - restClaspY) / 4);
 
   const frontTex = useMemo(() => createCardFaceTexture("front"), []);
@@ -746,7 +746,7 @@ export function HeroThreeScene({ fullHeroOverlay = false }: { fullHeroOverlay?: 
           ? `pointer-events-none select-none absolute inset-0 ${
               dragging ? "z-40" : "z-10"
             }`
-          : "relative h-[440px] w-full select-none sm:h-[500px]"
+          : "relative h-[390px] w-full select-none sm:h-[460px]"
       }
     >
       {/* Atmospheric radial glow positioned behind the right-side card */}

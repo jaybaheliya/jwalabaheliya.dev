@@ -13,7 +13,7 @@ export const PROFILE = {
   linkedin: "https://www.linkedin.com/in/jwala-baheliya-a82a5411b/",
   github: "https://github.com/jaybaheliya",
   summary:
-    "Frontend Developer specializing in React.js, Next.js and TypeScript, with 10 years of experience building responsive, accessible and high-performance web applications for enterprise brands.",
+    "Senior Frontend Developer with 10 years of experience in HTML5, CSS3, SCSS, and JavaScript ES6+ — including 2 years building responsive, accessible, high-performance applications with React.js, Next.js, and TypeScript for enterprise brands.",
   education: {
     degree: "B.Sc. Information Technology",
     institution: "Mumbai University",
@@ -29,19 +29,19 @@ export const PROFILE = {
 } as const;
 
 export const CORE_TECHNOLOGIES = [
-  { name: "React.js", category: "Frameworks", level: "Core Production", detail: "Component architecture, hooks, concurrent UI & reusable systems" },
-  { name: "Next.js", category: "Frameworks", level: "Core Production", detail: "App Router, SSR/SSG, SEO, image & route performance" },
-  { name: "TypeScript", category: "Languages", level: "Core Production", detail: "Strict type contracts, scalable UI APIs & zero-runtime-guesswork" },
-  { name: "JavaScript ES6+", category: "Languages", level: "Core Production", detail: "Async orchestration, DOM mastery & clean modular patterns" },
-  { name: "HTML5", category: "Markup & Style", level: "Core Production", detail: "Semantic structure, WCAG landmarks & cross-client email markup" },
-  { name: "CSS3 & SCSS", category: "Markup & Style", level: "Core Production", detail: "Responsive grids, fluid layouts, BEM & maintainable stylesheets" },
+  { name: "React.js", category: "Frameworks", level: "2 Yrs Production", detail: "2 years building component architectures, hooks & reusable enterprise UI" },
+  { name: "Next.js", category: "Frameworks", level: "2 Yrs Production", detail: "2 years shipping App Router, SSR/SSG, SEO & route performance" },
+  { name: "TypeScript", category: "Languages", level: "Modern Stack", detail: "Strict type contracts, scalable UI APIs & zero-runtime-guesswork" },
+  { name: "JavaScript ES6+", category: "Languages", level: "10 Yrs Mastery", detail: "10 years of async orchestration, DOM mastery & clean modular patterns" },
+  { name: "HTML5", category: "Markup & Style", level: "10 Yrs Mastery", detail: "10 years of semantic structure, WCAG landmarks & cross-client email markup" },
+  { name: "CSS3 & SCSS", category: "Markup & Style", level: "10 Yrs Mastery", detail: "10 years of responsive grids, fluid layouts, BEM & maintainable stylesheets" },
   { name: "Tailwind CSS", category: "UI Systems", level: "Core Production", detail: "Utility-first design tokens, custom themes & responsive systems" },
   { name: "Material UI", category: "UI Systems", level: "Core Production", detail: "Enterprise component theming, accessible data interfaces" },
   { name: "shadcn/ui", category: "UI Systems", level: "Core Production", detail: "Composable Radix primitives with full styling ownership" },
   { name: "Zustand", category: "State", level: "Core Production", detail: "Lightweight, predictable client state without boilerplate" },
   { name: "GSAP", category: "Motion", level: "Production & Creative", detail: "ScrollTrigger timelines, choreographed reveals & smooth motion" },
   { name: "Lottie", category: "Motion", level: "Production & Creative", detail: "Vector motion playback for crisp UI feedback & storytelling" },
-  { name: "SVG & CSS Animations", category: "Motion", level: "Core Production", detail: "60fps GPU-composited micro-interactions & vector choreography" },
+  { name: "SVG & CSS Animations", category: "Motion", level: "10 Yrs Mastery", detail: "60fps GPU-composited micro-interactions & vector choreography" },
   { name: "Three.js / R3F", category: "Creative Lab", level: "Portfolio R&D", detail: "Interactive WebGL scenes & shaders demonstrated in this portfolio" },
 ] as const;
 

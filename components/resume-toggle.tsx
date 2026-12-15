@@ -22,8 +22,8 @@ const PITCHES: Record<Mode, { icon: React.ReactNode; label: string; headline: st
     label: "Enterprise",
     headline: "Pixel-precise builds with process, accessibility, and Core Web Vitals.",
     bullets: [
-      "10 years shipping for Kotak Investment Banking, Yes Bank, AU Bank, Tata Chemicals, Godrej",
-      "React.js, Next.js, TypeScript, Material UI, shadcn/ui, Tailwind CSS & Zustand",
+      "10 years in HTML5, CSS3, SCSS & JS (Kotak, Yes Bank, AU Bank, Tata Chemicals, Godrej)",
+      "2 years building React.js, Next.js, TypeScript, Material UI, shadcn/ui, Tailwind & Zustand",
       "20% faster load times, 90+ Lighthouse scores, 15% retention lift, WCAG accessibility",
       "Works cleanly across product, design, backend, and QA teams",
     ],

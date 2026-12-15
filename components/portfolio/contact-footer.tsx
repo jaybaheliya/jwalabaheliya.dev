@@ -219,7 +219,7 @@ export function PortfolioFooter() {
   return (
     <>
       <BuiltWith />
-      <footer className="border-t border-border/60 bg-card/30 py-10">
+      <footer className="border-t border-border/60 bg-card/30 pb-24 pt-10 md:py-10">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
           <div className="font-display text-lg font-bold tracking-tight">
             {PROFILE.name}

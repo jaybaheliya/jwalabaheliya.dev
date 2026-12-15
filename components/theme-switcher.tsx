@@ -38,11 +38,11 @@ export function ThemeSwitcher() {
   };
 
   return (
-    <div className="fixed bottom-4 left-4 z-[60] print:hidden">
+    <div className="fixed bottom-[5.25rem] left-3 z-[55] md:bottom-4 md:left-4 md:z-[60] print:hidden">
       <button
         onClick={toggle}
         aria-label={`Switch to ${mode === "dark" ? "light" : "dark"} mode`}
-        className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background/80 shadow-lg backdrop-blur-md transition-transform hover:scale-105"
+        className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background/85 shadow-lg backdrop-blur-md transition-transform hover:scale-105 md:h-11 md:w-11"
         style={{ boxShadow: "0 8px 24px -8px color-mix(in oklab, var(--accent) 50%, transparent)" }}
       >
         {mode === "dark" ? <Sun className="h-5 w-5 text-accent" /> : <Moon className="h-5 w-5" />}

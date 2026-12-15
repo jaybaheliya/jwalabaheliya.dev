@@ -89,7 +89,7 @@ export function HeroSection() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
               </span>
-              10 Years Experience · Senior Frontend
+              10 Yrs HTML/CSS/JS/SCSS · 2 Yrs React &amp; Next.js
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/50 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground backdrop-blur-md sm:text-[11px]">
               <MapPin className="h-3 w-3 text-accent" /> {PROFILE.location}
@@ -105,82 +105,84 @@ export function HeroSection() {
 
           <h1
             data-hero-stagger
-            className="font-display text-[2.35rem] font-bold leading-[0.98] tracking-tight sm:text-5xl lg:text-[3.5rem] xl:text-[4.15rem]"
+            className="text-balance font-display text-[2.2rem] font-bold leading-[1.02] tracking-tight sm:text-5xl lg:text-[3.4rem] xl:text-[4rem]"
           >
-            Senior Frontend Developer crafting{" "}
-            <span className="bg-gradient-to-r from-accent via-amber-200 to-sky-400 bg-clip-text text-transparent">
+            Senior Frontend Developer building{" "}
+            <span className="whitespace-nowrap bg-gradient-to-r from-accent via-sky-500 to-indigo-600 bg-clip-text text-transparent dark:from-accent dark:via-amber-200 dark:to-sky-400">
               high-performance
             </span>{" "}
-            enterprise UI.
+            enterprise web apps.
           </h1>
 
           <p
             data-hero-stagger
-            className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base lg:text-[17px]"
+            className="mt-4 max-w-xl text-pretty text-sm leading-relaxed text-muted-foreground sm:text-base lg:text-[17px]"
           >
             {PROFILE.summary} Shipped for{" "}
             <span className="text-foreground">Godrej, Kotak Investment Banking, Tata Chemicals, Rustomjee, Shapoorji Pallonji &amp; VIP Bags</span>.
           </p>
 
-          {/* Compact verified impact strip — visible above the fold */}
+          {/* Compact verified impact strip — uniform single-line labels */}
           <div
             data-hero-stagger
             className="mt-5 grid max-w-xl grid-cols-2 gap-2.5 sm:grid-cols-4"
           >
             {[
-              { k: "10 Yrs", v: "Frontend Craft" },
-              { k: "20%", v: "Faster Load" },
+              { k: "10 Yrs", v: "HTML · CSS · JS" },
+              { k: "2 Yrs", v: "React & Next.js" },
               { k: "90+", v: "Lighthouse" },
-              { k: "15%", v: "Retention Lift" },
+              { k: "20%", v: "Faster Load" },
             ].map((stat) => (
               <div
                 key={stat.v}
-                className="rounded-2xl border border-border/60 bg-card/45 px-3.5 py-2.5 backdrop-blur-md"
+                className="flex h-full flex-col justify-center rounded-2xl border border-border/60 bg-card/45 px-3.5 py-2.5 backdrop-blur-md"
               >
                 <div className="font-display text-lg font-bold text-accent sm:text-xl">
                   {stat.k}
                 </div>
-                <div className="font-mono text-[9.5px] uppercase tracking-wider text-muted-foreground">
+                <div className="whitespace-nowrap font-mono text-[9.5px] uppercase tracking-wider text-muted-foreground">
                   {stat.v}
                 </div>
               </div>
             ))}
           </div>
 
-          {/* Primary CTAs — pointer-events-auto so buttons stay clickable over the full-hero 3D canvas */}
-          <div data-hero-stagger className="pointer-events-auto mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3">
-            <Magnetic>
+          {/* Primary CTAs — full-width thumb-friendly on mobile, inline on sm+ */}
+          <div data-hero-stagger className="pointer-events-auto mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+            <Magnetic className="w-full sm:w-auto">
               <a
                 href="#work"
                 onClick={(e) => {
                   e.preventDefault();
                   smoothScrollTo("work");
                 }}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-transform hover:scale-[1.02] sm:px-6"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-transform hover:scale-[1.02] sm:min-h-11 sm:w-auto sm:px-6"
               >
                 Selected Work <ArrowRight className="h-4 w-4" />
               </a>
             </Magnetic>
 
-            <Magnetic>
-              <button
-                type="button"
-                onClick={handleDownloadPdf}
-                disabled={downloading}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-accent/60 bg-accent/15 px-5 py-2.5 text-sm font-semibold text-accent backdrop-blur-md transition-colors hover:bg-accent hover:text-accent-foreground"
-              >
-                <Download className="h-4 w-4" />
-                {downloading ? "Exporting..." : "Download Resume"}
-              </button>
-            </Magnetic>
+            <div className="grid grid-cols-2 gap-2.5 sm:flex sm:items-center sm:gap-3">
+              <Magnetic>
+                <button
+                  type="button"
+                  onClick={handleDownloadPdf}
+                  disabled={downloading}
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-accent/60 bg-accent/15 px-4 py-2.5 text-xs font-semibold text-accent backdrop-blur-md transition-colors hover:bg-accent hover:text-accent-foreground sm:w-auto sm:px-5 sm:text-sm"
+                >
+                  <Download className="h-4 w-4 shrink-0" />
+                  <span className="truncate">{downloading ? "Exporting..." : "Resume PDF"}</span>
+                </button>
+              </Magnetic>
 
-            <Link
-              href="/resume"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-card/60 px-4 py-2.5 text-sm font-medium text-foreground backdrop-blur-md transition-colors hover:border-accent/60"
-            >
-              <FileText className="h-4 w-4 text-muted-foreground" />
-              Interactive CV
-            </Link>
+              <Link
+                href="/resume"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-border bg-card/60 px-4 py-2.5 text-xs font-medium text-foreground backdrop-blur-md transition-colors hover:border-accent/60 sm:w-auto sm:text-sm"
+              >
+                <FileText className="h-4 w-4 shrink-0 text-muted-foreground" />
+                <span className="truncate">Interactive CV</span>
+              </Link>
+            </div>
           </div>
 
           {/* Direct Recruiter Links */}

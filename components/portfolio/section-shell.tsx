@@ -32,7 +32,7 @@ export function SectionHeader({
         <span className="h-px w-8 bg-border" />
         <span>{eyebrow}</span>
       </div>
-      <h2 className="max-w-4xl font-display text-3xl font-bold leading-[1.06] tracking-tight sm:text-4xl md:text-5xl lg:text-[3.35rem]">
+      <h2 className="max-w-4xl text-balance font-display text-3xl font-bold leading-[1.06] tracking-tight sm:text-4xl md:text-5xl lg:text-[3.35rem]">
         {title}
         {accentWord ? (
           <>
@@ -42,7 +42,7 @@ export function SectionHeader({
         ) : null}
       </h2>
       {subtitle ? (
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+        <p className="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
           {subtitle}
         </p>
       ) : null}
