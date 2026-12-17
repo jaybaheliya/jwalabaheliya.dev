@@ -384,11 +384,11 @@ export function SvgOptimizer() {
                 {activeTab === "datauri" && (
                   <>
                     {/* CSS Background Image */}
-                    <span className="text-accent font-semibold">// CSS Background Image:</span>
+                    <span className="text-accent font-semibold">{"// CSS Background Image:"}</span>
                     {"\n"}
                     {optimized.cssUri || "// Paste SVG..."}
                     {"\n\n"}
-                    <span className="text-accent font-semibold">// Raw Data URI:</span>
+                    <span className="text-accent font-semibold">{"// Raw Data URI:"}</span>
                     {"\n"}
                     {optimized.dataUri || "// Paste SVG..."}
                   </>

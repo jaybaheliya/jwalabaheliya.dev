@@ -48,12 +48,12 @@ export function ContactSection() {
         </GsapReveal>
 
         <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
-          <GsapReveal className="flex flex-col justify-between gap-8 rounded-3xl border border-border/70 bg-card/55 p-6 backdrop-blur-xl sm:p-8">
-            <div>
+          <GsapReveal className="min-w-0 flex flex-col justify-between gap-8 rounded-3xl border border-border/70 bg-card/55 p-5 backdrop-blur-xl sm:p-8">
+            <div className="min-w-0">
               <div className="font-mono text-[10px] uppercase tracking-[0.26em] text-accent">
                 Direct Channels
               </div>
-              <div className="mt-4 divide-y divide-border/60 font-mono text-sm">
+              <div className="mt-4 min-w-0 divide-y divide-border/60 font-mono text-xs sm:text-sm">
                 <ContactRow
                   icon={<Mail className="h-4 w-4 text-accent" />}
                   label="Email"
@@ -107,10 +107,10 @@ export function ContactSection() {
             </div>
           </GsapReveal>
 
-          <GsapReveal delay={0.08}>
+          <GsapReveal delay={0.08} className="min-w-0">
             <form
               onSubmit={onSubmit}
-              className="flex h-full flex-col justify-between space-y-4 rounded-3xl border border-border/70 bg-card/55 p-6 backdrop-blur-xl sm:p-8"
+              className="flex h-full flex-col justify-between space-y-4 rounded-3xl border border-border/70 bg-card/55 p-5 backdrop-blur-xl sm:p-8"
             >
               <div className="space-y-4">
                 <div className="font-mono text-[10px] uppercase tracking-[0.26em] text-accent">
@@ -169,7 +169,7 @@ export function ContactSection() {
         </div>
 
         {/* Digital Business Card */}
-        <GsapReveal delay={0.12} className="mt-8">
+        <GsapReveal delay={0.12} className="mt-8 min-w-0">
           <BusinessCard />
         </GsapReveal>
       </div>
@@ -189,14 +189,14 @@ function ContactRow({
   href?: string;
 }) {
   const inner = (
-    <div className="flex items-center justify-between gap-4 py-3.5">
-      <span className="inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+    <div className="flex min-w-0 items-center justify-between gap-3 py-3.5">
+      <span className="inline-flex shrink-0 items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-muted-foreground sm:gap-2.5 sm:text-[11px] sm:tracking-[0.22em]">
         {icon}
         {label}
       </span>
-      <span className="inline-flex items-center gap-1.5 truncate text-foreground">
-        {value}
-        {href?.startsWith("http") && <ExternalLink className="h-3 w-3 text-muted-foreground" />}
+      <span className="inline-flex min-w-0 items-center gap-1.5 text-foreground">
+        <span className="truncate">{value}</span>
+        {href?.startsWith("http") && <ExternalLink className="h-3 w-3 shrink-0 text-muted-foreground" />}
       </span>
     </div>
   );
@@ -206,7 +206,7 @@ function ContactRow({
       href={href}
       target={href.startsWith("http") ? "_blank" : undefined}
       rel="noreferrer noopener"
-      className="block transition-colors hover:text-accent"
+      className="block min-w-0 transition-colors hover:text-accent"
     >
       {inner}
     </a>
@@ -219,7 +219,7 @@ export function PortfolioFooter() {
   return (
     <>
       <BuiltWith />
-      <footer className="border-t border-border/60 bg-card/30 pb-24 pt-10 md:py-10">
+      <footer className="border-t border-border/60 bg-card/30 pb-28 pt-10 md:pb-24 md:pt-12">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
           <div className="font-display text-lg font-bold tracking-tight">
             {PROFILE.name}

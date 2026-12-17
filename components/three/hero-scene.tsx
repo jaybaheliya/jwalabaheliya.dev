@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Environment, Lightformer, RoundedBox, Sparkles } from "@react-three/drei";
+import { Environment, Float, Lightformer, RoundedBox, Sparkles } from "@react-three/drei";
 import * as THREE from "three";
 import { RotateCw } from "lucide-react";
 import { WebGLErrorBoundary, useInView, useWebGLReadiness } from "./webgl-guard";
@@ -400,6 +400,8 @@ function HangingLanyardRig({
   const dragTargetWorld = useRef(new THREE.Vector3(0, 1.1, 0));
   const flipAngleRef = useRef(0);
   const spinVelocityRef = useRef(0);
+  const hoverTiltXRef = useRef(0);
+  const hoverTiltYRef = useRef(0);
   const lastCardPos = useRef(new THREE.Vector3(0, 1.1, 0));
   const initializedRef = useRef(false);
 
@@ -452,8 +454,8 @@ function HangingLanyardRig({
         nodes[i].prev.set(anchorX, y, 0);
       }
       if (!reducedMotion) {
-        nodes[4].prev.x -= 0.18;
-        nodes[4].prev.z -= 0.06;
+        nodes[4].prev.x -= 0.04;
+        nodes[4].prev.z -= 0.015;
       }
       lastCardPos.current.copy(nodes[4].pos);
     } else if (!draggingRef.current) {
@@ -487,6 +489,11 @@ function HangingLanyardRig({
 
     const onPointerMove = (e: PointerEvent) => {
       if (!draggingRef.current) return;
+      const moved = Math.hypot(
+        e.clientX - downScreenPos.current.x,
+        e.clientY - downScreenPos.current.y,
+      );
+      if (moved < 5) return;
       projectClientToClasp(e.clientX, e.clientY);
     };
 
@@ -527,25 +534,25 @@ function HangingLanyardRig({
 
     for (let i = 1; i < nodes.length; i++) {
       const n = nodes[i];
-      const velX = (n.pos.x - n.prev.x) * 0.968;
-      const velY = (n.pos.y - n.prev.y) * 0.968;
-      const velZ = (n.pos.z - n.prev.z) * 0.968;
+      // Weighted air damping so the metallic card settles calmly instead of swinging wildly
+      const velX = THREE.MathUtils.clamp((n.pos.x - n.prev.x) * 0.915, -0.14, 0.14);
+      const velY = THREE.MathUtils.clamp((n.pos.y - n.prev.y) * 0.915, -0.14, 0.14);
+      const velZ = THREE.MathUtils.clamp((n.pos.z - n.prev.z) * 0.915, -0.1, 0.1);
       n.prev.copy(n.pos);
 
-      const breeze = reducedMotion ? 0 : Math.sin(t * 1.15 + i * 0.4) * 0.0011;
-      const pointerForceX = !draggingRef.current && hoveredRef.current ? state.pointer.x * 0.004 : 0;
+      const breeze = reducedMotion ? 0 : Math.sin(t * 0.9 + i * 0.45) * 0.00026;
 
-      n.pos.x += velX + breeze + pointerForceX;
-      n.pos.y += velY - 22.0 * dt * dt;
+      n.pos.x += velX + breeze;
+      n.pos.y += velY - 20.0 * dt * dt;
       n.pos.z += velZ;
     }
 
     if (draggingRef.current) {
-      nodes[4].pos.lerp(dragTargetWorld.current, 0.48);
+      nodes[4].pos.lerp(dragTargetWorld.current, 0.24);
     }
 
-    // Elastic stretch allowance while dragging so it stretches across the full hero stage!
-    const maxSeg = draggingRef.current ? segLength * 1.85 : segLength;
+    // Controlled elastic stretch so dragging feels weighted and smooth
+    const maxSeg = draggingRef.current ? segLength * 1.35 : segLength;
     for (let iter = 0; iter < 10; iter++) {
       nodes[0].pos.set(anchorX, anchorY, 0);
       for (let i = 0; i < nodes.length - 1; i++) {
@@ -555,7 +562,7 @@ function HangingLanyardRig({
         const dy = b.y - a.y;
         const dz = b.z - a.z;
         const dist = Math.hypot(dx, dy, dz) || 0.0001;
-        const stiffness = draggingRef.current ? 0.55 : 0.92;
+        const stiffness = draggingRef.current ? 0.72 : 0.94;
         const diff = ((dist - maxSeg) / dist) * stiffness;
         if (i === 0) {
           b.x -= dx * diff;
@@ -571,7 +578,7 @@ function HangingLanyardRig({
         }
       }
       if (draggingRef.current) {
-        nodes[4].pos.lerp(dragTargetWorld.current, 0.35);
+        nodes[4].pos.lerp(dragTargetWorld.current, 0.16);
       }
     }
 
@@ -604,31 +611,39 @@ function HangingLanyardRig({
 
       spinVelocityRef.current = THREE.MathUtils.damp(
         spinVelocityRef.current,
-        velX * 5.2,
-        6,
+        THREE.MathUtils.clamp(velX * 1.9, -0.42, 0.42),
+        4.5,
         dt,
       );
 
       const targetFlip = flipTarget * Math.PI;
-      flipAngleRef.current = THREE.MathUtils.damp(flipAngleRef.current, targetFlip, 5.5, dt);
+      flipAngleRef.current = THREE.MathUtils.damp(flipAngleRef.current, targetFlip, 5.0, dt);
 
-      const hoverTiltY = !draggingRef.current ? state.pointer.x * 0.18 : 0;
-      const hoverTiltX = !draggingRef.current ? -state.pointer.y * 0.1 : 0;
+      // Subtle damped hover tilt only when pointer is actually over the badge (relative to card center)
+      const pointerWorldX = (state.pointer.x * viewport.width) / 2;
+      const pointerWorldY = (state.pointer.y * viewport.height) / 2;
+      const relX = THREE.MathUtils.clamp((pointerWorldX - clasp.x) / 1.4, -1, 1);
+      const relY = THREE.MathUtils.clamp((pointerWorldY - (clasp.y - 1.15)) / 1.6, -1, 1);
+      const targetTiltY = !draggingRef.current && hoveredRef.current ? relX * 0.14 : 0;
+      const targetTiltX = !draggingRef.current && hoveredRef.current ? -relY * 0.08 : 0;
+
+      hoverTiltYRef.current = THREE.MathUtils.damp(hoverTiltYRef.current, targetTiltY, 5, dt);
+      hoverTiltXRef.current = THREE.MathUtils.damp(hoverTiltXRef.current, targetTiltX, 5, dt);
 
       cardGroupRef.current.rotation.z = THREE.MathUtils.damp(
         cardGroupRef.current.rotation.z,
-        THREE.MathUtils.clamp(-tangentX * 0.95, -0.7, 0.7),
-        10,
+        THREE.MathUtils.clamp(-tangentX * 0.55, -0.42, 0.42),
+        7,
         dt,
       );
       cardGroupRef.current.rotation.x = THREE.MathUtils.damp(
         cardGroupRef.current.rotation.x,
-        THREE.MathUtils.clamp(tangentZ * 0.85 + hoverTiltX, -0.5, 0.5),
-        10,
+        THREE.MathUtils.clamp(tangentZ * 0.45 + hoverTiltXRef.current, -0.32, 0.32),
+        7,
         dt,
       );
       cardGroupRef.current.rotation.y =
-        flipAngleRef.current + hoverTiltY + spinVelocityRef.current;
+        flipAngleRef.current + hoverTiltYRef.current + spinVelocityRef.current;
     }
   });
 
@@ -723,6 +738,146 @@ function HangingLanyardRig({
   );
 }
 
+function AbstractHeroGeometry({
+  isDesktopWide,
+  reducedMotion,
+  isMobile,
+}: {
+  isDesktopWide: boolean;
+  reducedMotion: boolean;
+  isMobile: boolean;
+}) {
+  const rigRef = useRef<THREE.Group>(null);
+  const ringARef = useRef<THREE.Mesh>(null);
+  const ringBRef = useRef<THREE.Mesh>(null);
+  const { viewport } = useThree();
+
+  const centerX = isDesktopWide ? Math.min(viewport.width * 0.25, 3.1) : 0;
+  const centerY = isDesktopWide ? -0.15 : -0.1;
+
+  // Subtle ambient starfield depth particles
+  const dustCount = isMobile ? 70 : 150;
+  const dustPositions = useMemo(() => {
+    const arr = new Float32Array(dustCount * 3);
+    for (let i = 0; i < dustCount; i++) {
+      const rx = (((i * 73) % 100) / 100 - 0.5) * (isDesktopWide ? 9.5 : 6.0);
+      const ry = (((i * 41) % 100) / 100 - 0.5) * 5.2;
+      const rz = -1.2 - (((i * 29) % 100) / 100) * 2.8;
+      arr[i * 3] = rx;
+      arr[i * 3 + 1] = ry;
+      arr[i * 3 + 2] = rz;
+    }
+    return arr;
+  }, [dustCount, isDesktopWide]);
+
+  useFrame((state, delta) => {
+    const dt = Math.min(delta, 0.05);
+    if (rigRef.current && !reducedMotion) {
+      rigRef.current.rotation.y = THREE.MathUtils.damp(
+        rigRef.current.rotation.y,
+        state.pointer.x * 0.12,
+        3,
+        dt,
+      );
+      rigRef.current.rotation.x = THREE.MathUtils.damp(
+        rigRef.current.rotation.x,
+        -state.pointer.y * 0.09,
+        3,
+        dt,
+      );
+    }
+    if (ringARef.current && !reducedMotion) {
+      ringARef.current.rotation.z += dt * 0.14;
+    }
+    if (ringBRef.current && !reducedMotion) {
+      ringBRef.current.rotation.z -= dt * 0.1;
+    }
+  });
+
+  return (
+    <group>
+      {/* Background depth dust field */}
+      <points>
+        <bufferGeometry>
+          <bufferAttribute attach="attributes-position" args={[dustPositions, 3]} />
+        </bufferGeometry>
+        <pointsMaterial color="#94a3b8" size={0.032} transparent opacity={0.45} sizeAttenuation />
+      </points>
+
+      {/* Abstract floating geometry cluster behind the lanyard card */}
+      <group ref={rigRef} position={[centerX, centerY, -1.35]}>
+        {/* Sculptural outer orbital rings */}
+        <mesh ref={ringARef} rotation={[0.9, 0.35, 0]}>
+          <torusGeometry args={[2.05, 0.012, 14, 96]} />
+          <meshBasicMaterial color="#f5b041" transparent opacity={0.28} />
+        </mesh>
+        <mesh ref={ringBRef} rotation={[-0.7, -0.5, 0.4]}>
+          <torusGeometry args={[2.45, 0.008, 12, 96]} />
+          <meshBasicMaterial color="#38bdf8" transparent opacity={0.24} />
+        </mesh>
+
+        {/* Wireframe icosahedral halo */}
+        <Float speed={reducedMotion ? 0 : 1.1} floatIntensity={0.25} rotationIntensity={0.25}>
+          <mesh position={[-1.45, 1.05, -0.4]}>
+            <icosahedronGeometry args={[0.42, 0]} />
+            <meshPhysicalMaterial
+              color="#38bdf8"
+              wireframe
+              transparent
+              opacity={0.42}
+              roughness={0.2}
+            />
+          </mesh>
+        </Float>
+
+        {/* Faceted metallic gold octahedron shard */}
+        <Float speed={reducedMotion ? 0 : 1.4} floatIntensity={0.35} rotationIntensity={0.4}>
+          <mesh position={[1.55, 0.85, -0.3]} rotation={[0.5, 0.8, 0.2]}>
+            <octahedronGeometry args={[0.28, 0]} />
+            <meshPhysicalMaterial
+              color="#f5b041"
+              metalness={0.92}
+              roughness={0.14}
+              clearcoat={1}
+              emissive="#b45309"
+              emissiveIntensity={0.2}
+            />
+          </mesh>
+        </Float>
+
+        {/* Floating obsidian-glass torus knot accent */}
+        <Float speed={reducedMotion ? 0 : 1.25} floatIntensity={0.3} rotationIntensity={0.35}>
+          <mesh position={[1.35, -1.1, -0.45]} rotation={[0.4, 0.2, 0.7]}>
+            <torusKnotGeometry args={[0.24, 0.065, 64, 12]} />
+            <meshPhysicalMaterial
+              color="#1e293b"
+              metalness={0.85}
+              roughness={0.18}
+              iridescence={0.85}
+              clearcoat={1}
+            />
+          </mesh>
+        </Float>
+
+        {/* Cyan crystalline tetrahedron shard */}
+        <Float speed={reducedMotion ? 0 : 1.5} floatIntensity={0.28} rotationIntensity={0.35}>
+          <mesh position={[-1.35, -0.95, -0.25]} rotation={[0.7, 0.4, 0]}>
+            <tetrahedronGeometry args={[0.26, 0]} />
+            <meshPhysicalMaterial
+              color="#38bdf8"
+              metalness={0.75}
+              roughness={0.16}
+              clearcoat={1}
+              emissive="#0284c7"
+              emissiveIntensity={0.25}
+            />
+          </mesh>
+        </Float>
+      </group>
+    </group>
+  );
+}
+
 export function HeroThreeScene({ fullHeroOverlay = false }: { fullHeroOverlay?: boolean }) {
   const { supported, reducedMotion, isMobile, ready } = useWebGLReadiness();
   const { ref, inView } = useInView("200px");
@@ -794,6 +949,12 @@ export function HeroThreeScene({ fullHeroOverlay = false }: { fullHeroOverlay?: 
               <Lightformer form="rect" intensity={2.0} color="#f5b041" position={[5, 0, 3]} scale={[4, 3, 1]} target={[0, 0, 0]} />
               <Lightformer form="rect" intensity={1.8} color="#38bdf8" position={[-5, 0, 3]} scale={[4, 3, 1]} target={[0, 0, 0]} />
             </Environment>
+
+            <AbstractHeroGeometry
+              isDesktopWide={isDesktopWide && fullHeroOverlay}
+              reducedMotion={reducedMotion}
+              isMobile={isMobile}
+            />
 
             <HangingLanyardRig
               flipTarget={flipCount}

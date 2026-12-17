@@ -32,7 +32,7 @@ const RAW: Omit<Project, "slug">[] = [
     role: "Web Developer · Bombay Design Centre",
     year: "2022 – Present",
     outcomes: [
-      "Pixel-accurate frontend delivery across 40+ project micro-sites and campaign pages",
+      "Pixel-accurate frontend delivery across flagship corporate pages, property showcases, and campaign micro-sites",
       "Lighthouse performance lifted into the 90+ tier on key marketing pages",
       "Reusable gallery and enquiry components adopted across brand properties",
     ],

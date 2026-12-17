@@ -19,6 +19,15 @@ const HeroThreeScene = dynamic(
 export function HeroSection() {
   const heroRef = useRef<HTMLElement | null>(null);
   const [downloading, setDownloading] = useState(false);
+  const [isDesktop, setIsDesktop] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     const el = heroRef.current;
@@ -75,10 +84,8 @@ export function HeroSection() {
         }}
       />
 
-      {/* Desktop full-hero 3D stage: allows dragging the hanging ID card freely across the entire hero without clipping! */}
-      <div className="hidden lg:block">
-        <HeroThreeScene fullHeroOverlay />
-      </div>
+      {/* Desktop full-hero 3D stage: single WebGL canvas mounted conditionally to save GPU context */}
+      {isDesktop === true && <HeroThreeScene fullHeroOverlay />}
 
       <div className="pointer-events-none relative z-20 mx-auto my-auto grid w-full max-w-[1440px] items-center gap-8 px-4 py-6 sm:px-6 lg:grid-cols-[1.12fr_0.88fr] lg:gap-8 lg:px-10 lg:py-8">
         {/* Left: 5-second Recruiter Clarity Column */}
@@ -212,10 +219,12 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Mobile/Tablet fallback slot (desktop uses full-hero overlay above) */}
-        <div className="pointer-events-auto w-full lg:hidden">
-          <HeroThreeScene />
-        </div>
+        {/* Mobile/Tablet 3D stage (only mounted below lg so only 1 WebGL Canvas runs) */}
+        {isDesktop === false && (
+          <div className="pointer-events-auto w-full lg:hidden">
+            <HeroThreeScene />
+          </div>
+        )}
         <div className="hidden lg:block" aria-hidden />
       </div>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { useState } from "react";
 import { GraduationCap, Layers, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { CORE_TECHNOLOGIES, PROFILE, SKILL_GROUPS } from "@/lib/resume-data";
@@ -76,13 +77,11 @@ export function AboutSection() {
                 className="absolute -inset-3 rounded-3xl bg-gradient-to-br from-accent/35 via-sky-500/15 to-transparent opacity-65 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
               />
               <div className="relative overflow-hidden rounded-3xl border border-border/70 bg-card/60 shadow-2xl backdrop-blur-md">
-                <img
+                <Image
                   src="/jwala-baheliya.jpg"
                   alt="Jwala Baheliya — Senior Frontend Developer"
                   width={560}
                   height={560}
-                  loading="lazy"
-                  decoding="async"
                   className="aspect-square w-full object-cover grayscale transition-all duration-500 group-hover:scale-[1.03] group-hover:grayscale-0"
                 />
                 <div

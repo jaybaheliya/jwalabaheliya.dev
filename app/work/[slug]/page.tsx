@@ -1,6 +1,10 @@
 import { notFound } from "next/navigation";
 import CaseStudyPage from "./_source";
-import { getProject } from "@/lib/projects";
+import { PROJECTS, getProject } from "@/lib/projects";
+
+export function generateStaticParams() {
+  return PROJECTS.map((p) => ({ slug: p.slug }));
+}
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
