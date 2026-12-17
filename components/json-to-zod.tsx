@@ -187,7 +187,7 @@ export function JsonToZodTool() {
             {zodCode ? (
               <pre className="whitespace-pre-wrap leading-relaxed text-foreground/90">{zodCode}</pre>
             ) : (
-              <span className="text-muted-foreground">// Valid JSON will generate Zod schema here...</span>
+              <span className="text-muted-foreground">{"// Valid JSON will generate Zod schema here..."}</span>
             )}
           </div>
         </div>

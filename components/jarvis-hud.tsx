@@ -24,7 +24,7 @@ const SECTION_NAMES: Record<string, string> = {
   experience: "03 // 10-YR FLIGHT LOG",
   work: "04 // ENTERPRISE MISSIONS",
   performance: "05 // TELEMETRY & VITALS",
-  "creative-lab": "06 // J.A.R.V.I.S. & R&D",
+  "creative-lab": "06 // PARTICLE PORTRAIT",
   "ai-workflow": "07 // AI CO-PILOT MATRIX",
   recognition: "08 // KYOORIUS HONOR",
   contact: "09 // COMMS UPLINK",
@@ -351,7 +351,7 @@ export function JarvisHud() {
                 }}
                 className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900/80 px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-slate-300 transition-colors hover:border-amber-400/50 hover:text-amber-200"
               >
-                <Activity className="h-3.5 w-3.5" /> 3D Holo-Core
+                <Activity className="h-3.5 w-3.5" /> 3D Portrait
               </button>
             </div>
 

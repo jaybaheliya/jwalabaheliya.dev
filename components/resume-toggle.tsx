@@ -10,9 +10,9 @@ const PITCHES: Record<Mode, { icon: React.ReactNode; label: string; headline: st
     label: "Startup",
     headline: "Ship fast without breaking the design system.",
     bullets: [
-      "Solo-owned frontend across 40+ shipped sites",
+      "End-to-end frontend delivery across 15+ enterprise brands and 20+ web applications",
       "Comfortable with 0→1: design handoff, MVP, iterate on user feedback",
-      "React, Next.js, TypeScript, Tailwind — production-ready in a week",
+      "React, Next.js, TypeScript, Tailwind — production-ready and Core Web Vitals tuned",
       "Communicates directly with founders and designers",
     ],
     cta: "Let's build v1",

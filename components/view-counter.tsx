@@ -33,7 +33,12 @@ export function ViewCounter({ storageKey, label = "views this week" }: { storage
     }
 
     async function run() {
-      if (!hasSupabaseEnv) {
+      const configuredUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+      const isValidExternalSupabase =
+        Boolean(configuredUrl) &&
+        !configuredUrl?.includes("fbtcqmntbvetyzbokkxx.supabase.co");
+
+      if (!hasSupabaseEnv || !isValidExternalSupabase) {
         setFallbackCount();
         return;
       }

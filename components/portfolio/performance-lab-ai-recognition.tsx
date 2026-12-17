@@ -2,22 +2,27 @@
 
 import dynamic from "next/dynamic";
 import { useState } from "react";
-import { Award, Bot, Cpu, Gauge, GraduationCap, Sliders, Sparkles, Waves } from "lucide-react";
+import { Award, Bot, Cpu, Gauge, GraduationCap, Palette, Sliders, Sparkles, Waves } from "lucide-react";
 import {
   AI_WORKFLOW_TOOLS,
   PERFORMANCE_METRICS,
   PROFILE,
 } from "@/lib/resume-data";
-import type { LabMode } from "@/components/three/creative-lab-scene";
+import type {
+  ParticleColorMode,
+  ParticleInteractionMode,
+  ParticleShape,
+  ParticleStyle,
+} from "@/components/three/particle-portrait";
 import { GsapReveal, SectionHeader } from "./section-shell";
 
-const CreativeLabCanvas = dynamic(
-  () => import("@/components/three/creative-lab-scene").then((m) => m.CreativeLabCanvas),
+const ParticlePortraitCanvas = dynamic(
+  () => import("@/components/three/particle-portrait").then((m) => m.ParticlePortraitCanvas),
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-[400px] w-full items-center justify-center rounded-3xl border border-slate-800/80 bg-[#040812] font-mono text-xs uppercase tracking-widest text-slate-400 sm:h-[460px]">
-        Booting WebGL Studio...
+      <div className="flex h-[420px] w-full items-center justify-center rounded-3xl border border-slate-800/80 bg-[#040710] font-mono text-xs uppercase tracking-widest text-slate-400 sm:h-[500px]">
+        Sampling Portrait Particles...
       </div>
     ),
   },
@@ -87,17 +92,63 @@ export function PerformanceSection() {
   );
 }
 
-const LAB_MODES: { id: LabMode; label: string; desc: string }[] = [
-  { id: "jarvis", label: "J.A.R.V.I.S. Holo-Core", desc: "Counter-rotating holographic HUD arcs, neural lattice & Arc-Reactor core." },
-  { id: "blackhole", label: "Event Horizon Shader", desc: "Custom GLSL accretion disk swirling around a photon lensing ring." },
-  { id: "satellite", label: "JWST Deep-Space Probe", desc: "Gold-coated hexagonal mirror array, sunshield & orbital telemetry ring." },
-  { id: "gravity", label: "Spacetime Gravity Well", desc: "Curved gravitational mesh rippling around pointer coordinates & pulsar." },
+const INTERACTION_MODES: { id: ParticleInteractionMode; label: string; desc: string }[] = [
+  {
+    id: "repel",
+    label: "Repel & Vortex",
+    desc: "Cursor parts facial particles with radial displacement and tangential curl swirl.",
+  },
+  {
+    id: "attract",
+    label: "Magnetic Depth Lift",
+    desc: "Pulls nearby particles toward your cursor and extrudes them forward in 3D Z-space.",
+  },
+  {
+    id: "ripple",
+    label: "Harmonic Wave",
+    desc: "Projects concentric standing ripples across the luminance-extruded portrait mesh.",
+  },
+];
+
+const COLOR_MODES: { id: ParticleColorMode; label: string; dot: string }[] = [
+  { id: "photo", label: "Photo", dot: "#f8fafc" },
+  { id: "fire", label: "Fire", dot: "#f59e0b" },
+  { id: "neon", label: "Neon", dot: "#38bdf8" },
+  { id: "aurora", label: "Aurora", dot: "#34d399" },
+];
+
+const PARTICLE_SHAPES: { id: ParticleShape; label: string }[] = [
+  { id: "portrait", label: "Portrait" },
+  { id: "sphere", label: "Sphere" },
+  { id: "torus", label: "Torus" },
+  { id: "galaxy", label: "Galaxy" },
+  { id: "cube", label: "Cube" },
+  { id: "wave", label: "Wave" },
+];
+
+const PARTICLE_STYLES: { id: ParticleStyle; label: string; hint: string }[] = [
+  { id: "stardust", label: "HD Dots", hint: "Razor-sharp" },
+  { id: "matrix", label: "Matrix", hint: "LED micro-tiles" },
+  { id: "rings", label: "Holo Rings", hint: "Vector rings" },
+  { id: "sparks", label: "Sparks", hint: "Diamond shards" },
 ];
 
 export function CreativeEngineeringSection() {
-  const [mode, setMode] = useState<LabMode>("jarvis");
-  const [speed, setSpeed] = useState(1);
-  const [wireframe, setWireframe] = useState(false);
+  const [targetShape, setTargetShape] = useState<ParticleShape>("portrait");
+  const [interactionMode, setInteractionMode] = useState<ParticleInteractionMode>("repel");
+  const [colorMode, setColorMode] = useState<ParticleColorMode>("photo");
+  const [particleStyle, setParticleStyle] = useState<ParticleStyle>("stardust");
+  const [force, setForce] = useState(1.0);
+  const [turbulence, setTurbulence] = useState(0.5);
+  const [pointSize, setPointSize] = useState(1.0);
+  const [depthRelief, setDepthRelief] = useState(1.0);
+  const [waveTrigger, setWaveTrigger] = useState(0);
+  const [particleCount, setParticleCount] = useState<number | null>(null);
+
+  const cycleNextShape = () => {
+    const idx = PARTICLE_SHAPES.findIndex((s) => s.id === targetShape);
+    setTargetShape(PARTICLE_SHAPES[(idx + 1) % PARTICLE_SHAPES.length].id);
+  };
 
   return (
     <section id="creative-lab" className="border-b border-border/50 py-20 md:py-28">
@@ -105,105 +156,252 @@ export function CreativeEngineeringSection() {
         <GsapReveal>
           <SectionHeader
             index="06"
-            eyebrow="Creative Engineering · NASA R&D Lab"
-            title="Interactive 3D, GSAP choreography, and"
-            accentWord="deep-space WebGL craft."
-            subtitle="Demonstrated directly in this portfolio using React Three Fiber, Three.js, custom GLSL shaders, Drei, and GSAP — complementing 10 years in HTML/CSS/SCSS/JS and 2 years of production React & Next.js."
+            eyebrow="Creative Engineering · GPU Particle Morph"
+            title="Custom GLSL shaders, interactive portrait particles, and"
+            accentWord="real-time 3D morphing."
+            subtitle="Demonstrated directly in this portfolio by segmenting my portrait from its studio background into thousands of crisp 3D GPU points that swirl-morph into geometric forms via Quadratic Bézier shaders — complementing 10 years in HTML/CSS/SCSS/JS and 2 years of production React & Next.js."
           />
         </GsapReveal>
 
         <div className="grid gap-5 lg:grid-cols-[1.22fr_0.78fr] lg:items-stretch">
-          <GsapReveal data-cursor="canvas">
-            <CreativeLabCanvas mode={mode} speed={speed} wireframe={wireframe} />
+          <GsapReveal data-cursor="canvas" className="flex">
+            <ParticlePortraitCanvas
+              targetShape={targetShape}
+              interactionMode={interactionMode}
+              colorMode={colorMode}
+              particleStyle={particleStyle}
+              force={force}
+              turbulence={turbulence}
+              pointSize={pointSize}
+              depthRelief={depthRelief}
+              waveTrigger={waveTrigger}
+              onParticleCount={setParticleCount}
+            />
           </GsapReveal>
 
           <GsapReveal
             delay={0.08}
-            className="flex flex-col justify-between gap-5 rounded-3xl border border-slate-800/80 bg-[#070b14] p-6 text-slate-100 shadow-[0_24px_80px_-24px_rgba(2,6,23,0.9)] sm:p-7"
+            className="flex flex-col justify-between gap-4 rounded-3xl border border-slate-800/80 bg-[#070b14] p-6 text-slate-100 shadow-[0_24px_80px_-24px_rgba(2,6,23,0.9)] sm:p-7"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/35 bg-amber-400/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.22em] text-amber-300">
-                  <Waves className="h-3.5 w-3.5" /> NASA // Deep-Space Lab
+                  <Sparkles className="h-3.5 w-3.5" /> Portrait &amp; Shape Morph
                 </span>
                 <span className="font-mono text-[10px] uppercase tracking-widest text-sky-300">
-                  60 FPS · GLSL
+                  {particleCount ? `${Math.round(particleCount / 1000)}K Points` : "60 FPS · GLSL"}
                 </span>
               </div>
-              <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-white">
-                Spacecraft &amp; Shader Telemetry
+              <h3 className="mt-3.5 font-display text-2xl font-bold tracking-tight text-white">
+                Crisp Pixel-to-3D Morph Engine
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-400">
-                Switch orbital WebGL studies, toggle wireframe geometry, or tune time dilation in real time. Off-screen frameloop pausing &amp; DPR caps keep mobile rendering smooth.
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
+                Morph seamlessly between my segmented portrait and 3D formations, or switch GLSL particle geometries and palettes in real time.
               </p>
 
-              {/* Mode Switcher */}
-              <div className="mt-5 grid gap-2">
-                {LAB_MODES.map((m) => {
-                  const active = m.id === mode;
+              {/* 3D Morph Target Shapes */}
+              <div className="mt-4">
+                <div className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-slate-400">
+                  <span>3D Morph Target</span>
+                  <span className="text-amber-300">Bezier Swirl</span>
+                </div>
+                <div className="grid grid-cols-3 gap-1.5">
+                  {PARTICLE_SHAPES.map((shape) => {
+                    const active = shape.id === targetShape;
+                    return (
+                      <button
+                        key={shape.id}
+                        type="button"
+                        onClick={() => setTargetShape(shape.id)}
+                        className={`rounded-xl border px-2.5 py-2 font-mono text-[10px] uppercase tracking-wider transition ${
+                          active
+                            ? "border-sky-400 bg-sky-400/18 font-semibold text-sky-200 shadow-[0_0_16px_rgba(56,189,248,0.22)]"
+                            : "border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-600 hover:text-white"
+                        }`}
+                      >
+                        {shape.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Particle Shape / Render Style */}
+              <div className="mt-4">
+                <div className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-slate-400">
+                  <span>Particle Geometry Style</span>
+                  <span className="text-sky-300">4 GLSL Shaders</span>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  {PARTICLE_STYLES.map((s) => {
+                    const active = s.id === particleStyle;
+                    return (
+                      <button
+                        key={s.id}
+                        type="button"
+                        onClick={() => setParticleStyle(s.id)}
+                        className={`rounded-xl border px-3 py-2 text-left transition ${
+                          active
+                            ? "border-amber-400 bg-amber-400/15 text-white"
+                            : "border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-600"
+                        }`}
+                      >
+                        <div className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-amber-300">
+                          {s.label}
+                        </div>
+                        <div className="text-[11px] text-slate-400">{s.hint}</div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Interaction Mode Switcher */}
+              <div className="mt-4 grid grid-cols-3 gap-1.5">
+                {INTERACTION_MODES.map((m) => {
+                  const active = m.id === interactionMode;
                   return (
                     <button
                       key={m.id}
                       type="button"
-                      onClick={() => setMode(m.id)}
-                      className={`rounded-2xl border p-3.5 text-left transition-all ${
+                      onClick={() => setInteractionMode(m.id)}
+                      title={m.desc}
+                      className={`rounded-xl border px-2 py-2 text-center font-mono text-[10px] uppercase tracking-wider transition-all ${
                         active
-                          ? "border-sky-400 bg-sky-400/12 text-white shadow-[0_0_20px_rgba(56,189,248,0.18)]"
+                          ? "border-sky-400 bg-sky-400/15 font-semibold text-sky-200"
                           : "border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-600 hover:text-white"
                       }`}
                     >
-                      <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider">
-                        <span className={active ? "font-semibold text-sky-300" : ""}>{m.label}</span>
-                        {active && <span className="text-[10px] text-amber-300">Active</span>}
-                      </div>
-                      <p className="mt-1 text-xs leading-relaxed text-slate-400">{m.desc}</p>
+                      {m.label.split(" ")[0]}
                     </button>
                   );
                 })}
               </div>
+
+              {/* Color Grading Presets */}
+              <div className="mt-4">
+                <div className="mb-2 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-slate-400">
+                  <Palette className="h-3.5 w-3.5 text-amber-400" /> Color Palette
+                </div>
+                <div className="grid grid-cols-4 gap-1.5">
+                  {COLOR_MODES.map((c) => {
+                    const active = c.id === colorMode;
+                    return (
+                      <button
+                        key={c.id}
+                        type="button"
+                        onClick={() => setColorMode(c.id)}
+                        className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-2 py-2 font-mono text-[10px] uppercase tracking-wider transition ${
+                          active
+                            ? "border-amber-400 bg-amber-400/15 text-amber-200"
+                            : "border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-600"
+                        }`}
+                      >
+                        <span
+                          className="h-2 w-2 rounded-full"
+                          style={{ backgroundColor: c.dot }}
+                        />
+                        {c.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
 
-            {/* Sliders & Motion capabilities */}
-            <div className="space-y-3.5 border-t border-slate-800/80 pt-4">
-              <div className="flex items-center justify-between gap-4">
+            {/* Sliders & Actions */}
+            <div className="space-y-2.5 border-t border-slate-800/80 pt-3.5">
+              <div className="flex items-center justify-between gap-3">
                 <label
-                  htmlFor="lab-speed"
-                  className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-slate-300"
+                  htmlFor="particle-size"
+                  className="font-mono text-[10.5px] uppercase tracking-wider text-slate-300"
                 >
-                  <Sliders className="h-3.5 w-3.5 text-amber-400" /> Time Dilation ({speed.toFixed(1)}x)
+                  Point Size ({pointSize.toFixed(1)}x)
                 </label>
                 <input
-                  id="lab-speed"
+                  id="particle-size"
                   type="range"
-                  min={0.2}
-                  max={2.2}
+                  min={0.6}
+                  max={1.8}
                   step={0.1}
-                  value={speed}
-                  onChange={(e) => setSpeed(Number(e.target.value))}
-                  className="w-36 accent-sky-400"
+                  value={pointSize}
+                  onChange={(e) => setPointSize(Number(e.target.value))}
+                  className="w-32 accent-amber-400"
                 />
               </div>
 
-              <div className="flex items-center justify-between gap-4">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-slate-300">
-                  Wireframe Mesh
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setWireframe((w) => !w)}
-                  disabled={mode === "gravity"}
-                  className={`rounded-full border px-3.5 py-1 font-mono text-[10px] uppercase tracking-widest transition ${
-                    wireframe && mode !== "gravity"
-                      ? "border-amber-400 bg-amber-400 font-semibold text-slate-950"
-                      : "border-slate-700 bg-slate-900 text-slate-200 disabled:opacity-40"
-                  }`}
+              <div className="flex items-center justify-between gap-3">
+                <label
+                  htmlFor="particle-depth"
+                  className="font-mono text-[10.5px] uppercase tracking-wider text-slate-300"
                 >
-                  {mode === "gravity" ? "Points Mode" : wireframe ? "Wireframe On" : "Wireframe Off"}
-                </button>
+                  3D Depth Relief ({depthRelief.toFixed(1)}x)
+                </label>
+                <input
+                  id="particle-depth"
+                  type="range"
+                  min={0.0}
+                  max={2.4}
+                  step={0.1}
+                  value={depthRelief}
+                  onChange={(e) => setDepthRelief(Number(e.target.value))}
+                  className="w-32 accent-sky-400"
+                />
               </div>
 
-              <div className="rounded-xl border border-slate-800/80 bg-slate-900/70 p-3 font-mono text-[10px] leading-relaxed text-slate-400">
-                <span className="text-slate-200">Production Motion Stack:</span> GSAP ScrollTrigger · Lottie · SVG Path Choreography · GPU CSS Transitions
+              <div className="flex items-center justify-between gap-3">
+                <label
+                  htmlFor="particle-force"
+                  className="flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-wider text-slate-300"
+                >
+                  <Sliders className="h-3 w-3 text-amber-400" /> Force ({force.toFixed(1)}x)
+                </label>
+                <input
+                  id="particle-force"
+                  type="range"
+                  min={0.2}
+                  max={1.8}
+                  step={0.1}
+                  value={force}
+                  onChange={(e) => setForce(Number(e.target.value))}
+                  className="w-32 accent-sky-400"
+                />
+              </div>
+
+              <div className="flex items-center justify-between gap-3">
+                <label
+                  htmlFor="particle-drift"
+                  className="flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-wider text-slate-300"
+                >
+                  <Waves className="h-3 w-3 text-sky-400" /> Drift ({turbulence.toFixed(2)})
+                </label>
+                <input
+                  id="particle-drift"
+                  type="range"
+                  min={0}
+                  max={1.5}
+                  step={0.05}
+                  value={turbulence}
+                  onChange={(e) => setTurbulence(Number(e.target.value))}
+                  className="w-32 accent-amber-400"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-2 pt-1.5">
+                <button
+                  type="button"
+                  onClick={cycleNextShape}
+                  className="rounded-full border border-amber-400/60 bg-amber-400/15 px-3.5 py-2 font-mono text-[10px] font-semibold uppercase tracking-widest text-amber-200 transition hover:bg-amber-400 hover:text-slate-950"
+                >
+                  Morph Next Shape
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setWaveTrigger((n) => n + 1)}
+                  className="rounded-full border border-sky-400/50 bg-sky-400/15 px-3.5 py-2 font-mono text-[10px] uppercase tracking-widest text-sky-200 transition hover:bg-sky-400/25"
+                >
+                  Pulse Shockwave
+                </button>
               </div>
             </div>
           </GsapReveal>

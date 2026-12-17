@@ -457,7 +457,7 @@ export function CssToTailwindTool() {
                 </div>
               </div>
             ) : (
-              <span className="text-muted-foreground">// Paste CSS styles on the left to generate Tailwind classes...</span>
+              <span className="text-muted-foreground">{"// Paste CSS styles on the left to generate Tailwind classes..."}</span>
             )}
           </div>
         </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Download, Menu, X } from "lucide-react";
@@ -71,11 +72,12 @@ export function NavHeader() {
             }}
             className="flex min-w-0 items-center gap-2.5 font-display text-base font-bold tracking-tight sm:text-lg"
           >
-            <img
+            <Image
               src="/favicon.png"
               alt="Jwala Baheliya monogram"
               width={30}
               height={30}
+              priority
               className="h-7 w-7 shrink-0 rounded-lg border border-border/70 bg-card/80 p-0.5 dark:invert"
             />
             <span className="truncate">
