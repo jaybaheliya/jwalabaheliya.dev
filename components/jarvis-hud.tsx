@@ -390,8 +390,8 @@ export function JarvisHud() {
           aria-label="Open J.A.R.V.I.S. tactical HUD console"
           className={`flex h-12 items-center gap-2 rounded-full border px-3.5 font-mono text-[10px] uppercase tracking-widest shadow-lg backdrop-blur-md transition-all hover:scale-105 ${
             panelOpen || visor
-              ? "border-sky-400/60 bg-slate-950/85 text-sky-300 shadow-[0_8px_24px_-8px_rgba(56,189,248,0.55)]"
-              : "border-border bg-background/80 text-muted-foreground"
+              ? "border-accent/55 bg-background/90 text-accent shadow-[0_8px_24px_-8px_color-mix(in_oklab,var(--accent)_45%,transparent)] dark:border-sky-400/60 dark:bg-slate-950/85 dark:text-sky-300 dark:shadow-[0_8px_24px_-8px_rgba(56,189,248,0.55)]"
+              : "border-border bg-background/85 text-muted-foreground"
           }`}
         >
           <ScanEye className="h-3.5 w-3.5" />

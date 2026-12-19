@@ -35,6 +35,23 @@ export function useWebGLReadiness() {
   return state;
 }
 
+export function useIsLightMode() {
+  const [isLight, setIsLight] = useState(false);
+
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const html = document.documentElement;
+    const sync = () => setIsLight(html.classList.contains("light"));
+    sync();
+
+    const mo = new MutationObserver(sync);
+    mo.observe(html, { attributes: true, attributeFilter: ["class"] });
+    return () => mo.disconnect();
+  }, []);
+
+  return isLight;
+}
+
 export function useInView(rootMargin = "160px") {
   const ref = useRef<HTMLDivElement | null>(null);
   const [inView, setInView] = useState(true);
