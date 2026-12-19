@@ -84,6 +84,16 @@ export function HeroSection() {
         }}
       />
 
+      {/* Monumental editorial watermark backdrop */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-16 z-0 hidden select-none justify-center overflow-hidden lg:flex"
+      >
+        <span className="whitespace-nowrap font-display text-[13vw] font-extrabold leading-none tracking-tighter text-foreground/[0.032] dark:text-foreground/[0.03]">
+          JWALA BAHELIYA
+        </span>
+      </div>
+
       {/* Desktop full-hero 3D stage: single WebGL canvas mounted conditionally to save GPU context */}
       {isDesktop === true && <HeroThreeScene fullHeroOverlay />}
 

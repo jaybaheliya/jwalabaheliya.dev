@@ -3,9 +3,10 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useState } from "react";
-import { GraduationCap, Layers, ShieldCheck, Sparkles, Zap } from "lucide-react";
+import { GraduationCap, Grid3x3, Layers, Orbit, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { CORE_TECHNOLOGIES, PROFILE, SKILL_GROUPS } from "@/lib/resume-data";
 import { GithubStats } from "@/components/github-stats";
+import { PeriodicStack } from "./periodic-stack";
 import { GsapReveal, SectionHeader } from "./section-shell";
 
 import { ORBIT_DEFS, PLANET_META } from "@/components/three/tech-constellation";
@@ -147,6 +148,7 @@ export function AboutSection() {
 }
 
 export function ExpertiseSection() {
+  const [viewMode, setViewMode] = useState<"periodic" | "orrery">("periodic");
   const [selectedTech, setSelectedTech] = useState<string>(CORE_TECHNOLOGIES[0].name);
   const activeTech =
     CORE_TECHNOLOGIES.find((t) => t.name === selectedTech) ?? CORE_TECHNOLOGIES[0];
@@ -157,91 +159,124 @@ export function ExpertiseSection() {
     <section id="expertise" className="border-b border-border/50 py-20 md:py-28">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <GsapReveal>
-          <SectionHeader
-            index="02"
-            eyebrow="Expertise & Stack"
-            title="Interactive technology architecture across"
-            accentWord="10 years of craft."
-            subtitle="Explore the orbital stack orrery or lock onto any planetary node to inspect its production role and telemetry."
-          />
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <SectionHeader
+              index="02"
+              eyebrow="Expertise & Stack"
+              title="The periodic table of"
+              accentWord="my stack."
+              subtitle="Hover or click any technology element to inspect how I apply it across enterprise React, Next.js, TypeScript, UI systems, and AI workflows — or switch to the 3D Orrery."
+            />
+
+            <div className="mb-8 inline-flex shrink-0 self-start rounded-full border border-border/75 bg-card/70 p-1 backdrop-blur-md lg:mb-16">
+              <button
+                type="button"
+                onClick={() => setViewMode("periodic")}
+                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono text-[10.5px] uppercase tracking-wider transition ${
+                  viewMode === "periodic"
+                    ? "bg-accent text-accent-foreground font-semibold"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Grid3x3 className="h-3.5 w-3.5" /> Periodic Table
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode("orrery")}
+                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono text-[10.5px] uppercase tracking-wider transition ${
+                  viewMode === "orrery"
+                    ? "bg-accent text-accent-foreground font-semibold"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Orbit className="h-3.5 w-3.5" /> 3D Orrery
+              </button>
+            </div>
+          </div>
         </GsapReveal>
 
-        {/* Unified Mission Control Console: NASA 3D Orrery + Telemetry Inspector */}
-        <div className="grid gap-5 lg:grid-cols-[1.22fr_0.78fr] lg:items-stretch">
-          <GsapReveal data-cursor="canvas">
-            <TechConstellation selectedName={selectedTech} onSelect={setSelectedTech} />
+        {viewMode === "periodic" ? (
+          <GsapReveal>
+            <PeriodicStack />
           </GsapReveal>
+        ) : (
+          /* Unified Mission Control Console: NASA 3D Orrery + Telemetry Inspector */
+          <div className="grid gap-5 lg:grid-cols-[1.22fr_0.78fr] lg:items-stretch">
+            <GsapReveal data-cursor="canvas">
+              <TechConstellation selectedName={selectedTech} onSelect={setSelectedTech} />
+            </GsapReveal>
 
-          <GsapReveal
-            delay={0.08}
-            className="flex flex-col justify-between gap-5 rounded-3xl border border-slate-800/80 bg-[#070b14] p-6 text-slate-100 shadow-[0_24px_80px_-24px_rgba(2,6,23,0.9)] sm:p-7"
-          >
-            <div>
-              <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.24em] text-sky-300">
-                  <span
-                    className="h-2 w-2 rounded-full"
-                    style={{
-                      backgroundColor: activePlanetMeta?.color ?? "#38bdf8",
-                      boxShadow: `0 0 10px ${activePlanetMeta?.color ?? "#38bdf8"}`,
-                    }}
-                  />
-                  Telemetry // Orbit 0{(activePlanetMeta?.orbitIdx ?? 0) + 1}
-                </span>
-                <span className="rounded-full border border-amber-400/35 bg-amber-400/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-amber-300">
-                  {activeTech.level}
-                </span>
+            <GsapReveal
+              delay={0.08}
+              className="flex flex-col justify-between gap-5 rounded-3xl border border-slate-800/80 bg-[#070b14] p-6 text-slate-100 shadow-[0_24px_80px_-24px_rgba(2,6,23,0.9)] sm:p-7"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.24em] text-sky-300">
+                    <span
+                      className="h-2 w-2 rounded-full"
+                      style={{
+                        backgroundColor: activePlanetMeta?.color ?? "#38bdf8",
+                        boxShadow: `0 0 10px ${activePlanetMeta?.color ?? "#38bdf8"}`,
+                      }}
+                    />
+                    Telemetry // Orbit 0{(activePlanetMeta?.orbitIdx ?? 0) + 1}
+                  </span>
+                  <span className="rounded-full border border-amber-400/35 bg-amber-400/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-amber-300">
+                    {activeTech.level}
+                  </span>
+                </div>
+
+                <h3 className="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                  {activeTech.name}
+                </h3>
+                <div className="mt-1 font-mono text-[11px] uppercase tracking-[0.22em] text-slate-400">
+                  {activeTech.category} · {activeOrbit?.label ?? "Core Stack"} ·{" "}
+                  {activeOrbit?.r.toFixed(2) ?? "1.50"} AU
+                </div>
+                <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-[15px]">
+                  {activeTech.detail}
+                </p>
               </div>
 
-              <h3 className="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                {activeTech.name}
-              </h3>
-              <div className="mt-1 font-mono text-[11px] uppercase tracking-[0.22em] text-slate-400">
-                {activeTech.category} · {activeOrbit?.label ?? "Core Stack"} ·{" "}
-                {activeOrbit?.r.toFixed(2) ?? "1.50"} AU
+              <div>
+                <div className="mb-2.5 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-slate-400">
+                  <span>Lock Planetary Target</span>
+                  <span>{CORE_TECHNOLOGIES.length} Nodes</span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {CORE_TECHNOLOGIES.map((tech) => {
+                    const isActive = tech.name === selectedTech;
+                    const meta = PLANET_META[tech.name];
+                    return (
+                      <button
+                        key={tech.name}
+                        type="button"
+                        onClick={() => setSelectedTech(tech.name)}
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[11px] transition-all ${
+                          isActive
+                            ? "border-sky-400 bg-sky-400/15 text-sky-200 shadow-[0_0_14px_rgba(56,189,248,0.28)]"
+                            : "border-slate-800 bg-slate-900/75 text-slate-300 hover:border-slate-600 hover:text-white"
+                        }`}
+                      >
+                        <span
+                          className="h-1.5 w-1.5 rounded-full"
+                          style={{ backgroundColor: meta?.color ?? "#f5b041" }}
+                        />
+                        {tech.name}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-[15px]">
-                {activeTech.detail}
-              </p>
-            </div>
 
-            <div>
-              <div className="mb-2.5 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-slate-400">
-                <span>Lock Planetary Target</span>
-                <span>{CORE_TECHNOLOGIES.length} Nodes</span>
+              <div className="border-t border-slate-800/80 pt-3.5 font-mono text-[10px] leading-relaxed text-slate-400">
+                <Sparkles className="mr-1.5 inline h-3 w-3 text-amber-400" />
+                Three.js / R3F is demonstrated here as creative R&amp;D; production enterprise stacks center on React, Next.js, TypeScript, MUI, shadcn/ui, Tailwind &amp; Zustand.
               </div>
-              <div className="flex flex-wrap gap-2">
-                {CORE_TECHNOLOGIES.map((tech) => {
-                  const isActive = tech.name === selectedTech;
-                  const meta = PLANET_META[tech.name];
-                  return (
-                    <button
-                      key={tech.name}
-                      type="button"
-                      onClick={() => setSelectedTech(tech.name)}
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[11px] transition-all ${
-                        isActive
-                          ? "border-sky-400 bg-sky-400/15 text-sky-200 shadow-[0_0_14px_rgba(56,189,248,0.28)]"
-                          : "border-slate-800 bg-slate-900/75 text-slate-300 hover:border-slate-600 hover:text-white"
-                      }`}
-                    >
-                      <span
-                        className="h-1.5 w-1.5 rounded-full"
-                        style={{ backgroundColor: meta?.color ?? "#f5b041" }}
-                      />
-                      {tech.name}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="border-t border-slate-800/80 pt-3.5 font-mono text-[10px] leading-relaxed text-slate-400">
-              <Sparkles className="mr-1.5 inline h-3 w-3 text-amber-400" />
-              Three.js / R3F is demonstrated here as creative R&amp;D; production enterprise stacks center on React, Next.js, TypeScript, MUI, shadcn/ui, Tailwind &amp; Zustand.
-            </div>
-          </GsapReveal>
-        </div>
+            </GsapReveal>
+          </div>
+        )}
 
         {/* Structured Skill Matrix + Live GitHub Stats */}
         <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
