@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Environment, Float, Lightformer, RoundedBox, Sparkles } from "@react-three/drei";
+import { Environment, Lightformer, RoundedBox, Sparkles } from "@react-three/drei";
 import * as THREE from "three";
 import { RotateCw } from "lucide-react";
 import { WebGLErrorBoundary, useInView, useWebGLReadiness } from "./webgl-guard";
@@ -127,7 +127,7 @@ function drawFrontCard(
 
   ctx.fillStyle = "#94a3b8";
   ctx.font = "600 22px monospace";
-  ctx.fillText("10 YRS UI/JS/SCSS · 2 YRS REACT/NEXT", 292, 294);
+  ctx.fillText("SENIOR FRONTEND · UI ENGINEER", 292, 294);
   ctx.fillStyle = "#ffffff";
   ctx.font = "800 58px sans-serif";
   ctx.fillText("10 YEARS", 292, 360);
@@ -738,146 +738,6 @@ function HangingLanyardRig({
   );
 }
 
-function AbstractHeroGeometry({
-  isDesktopWide,
-  reducedMotion,
-  isMobile,
-}: {
-  isDesktopWide: boolean;
-  reducedMotion: boolean;
-  isMobile: boolean;
-}) {
-  const rigRef = useRef<THREE.Group>(null);
-  const ringARef = useRef<THREE.Mesh>(null);
-  const ringBRef = useRef<THREE.Mesh>(null);
-  const { viewport } = useThree();
-
-  const centerX = isDesktopWide ? Math.min(viewport.width * 0.25, 3.1) : 0;
-  const centerY = isDesktopWide ? -0.15 : -0.1;
-
-  // Subtle ambient starfield depth particles
-  const dustCount = isMobile ? 70 : 150;
-  const dustPositions = useMemo(() => {
-    const arr = new Float32Array(dustCount * 3);
-    for (let i = 0; i < dustCount; i++) {
-      const rx = (((i * 73) % 100) / 100 - 0.5) * (isDesktopWide ? 9.5 : 6.0);
-      const ry = (((i * 41) % 100) / 100 - 0.5) * 5.2;
-      const rz = -1.2 - (((i * 29) % 100) / 100) * 2.8;
-      arr[i * 3] = rx;
-      arr[i * 3 + 1] = ry;
-      arr[i * 3 + 2] = rz;
-    }
-    return arr;
-  }, [dustCount, isDesktopWide]);
-
-  useFrame((state, delta) => {
-    const dt = Math.min(delta, 0.05);
-    if (rigRef.current && !reducedMotion) {
-      rigRef.current.rotation.y = THREE.MathUtils.damp(
-        rigRef.current.rotation.y,
-        state.pointer.x * 0.12,
-        3,
-        dt,
-      );
-      rigRef.current.rotation.x = THREE.MathUtils.damp(
-        rigRef.current.rotation.x,
-        -state.pointer.y * 0.09,
-        3,
-        dt,
-      );
-    }
-    if (ringARef.current && !reducedMotion) {
-      ringARef.current.rotation.z += dt * 0.14;
-    }
-    if (ringBRef.current && !reducedMotion) {
-      ringBRef.current.rotation.z -= dt * 0.1;
-    }
-  });
-
-  return (
-    <group>
-      {/* Background depth dust field */}
-      <points>
-        <bufferGeometry>
-          <bufferAttribute attach="attributes-position" args={[dustPositions, 3]} />
-        </bufferGeometry>
-        <pointsMaterial color="#94a3b8" size={0.032} transparent opacity={0.45} sizeAttenuation />
-      </points>
-
-      {/* Abstract floating geometry cluster behind the lanyard card */}
-      <group ref={rigRef} position={[centerX, centerY, -1.35]}>
-        {/* Sculptural outer orbital rings */}
-        <mesh ref={ringARef} rotation={[0.9, 0.35, 0]}>
-          <torusGeometry args={[2.05, 0.012, 14, 96]} />
-          <meshBasicMaterial color="#f5b041" transparent opacity={0.28} />
-        </mesh>
-        <mesh ref={ringBRef} rotation={[-0.7, -0.5, 0.4]}>
-          <torusGeometry args={[2.45, 0.008, 12, 96]} />
-          <meshBasicMaterial color="#38bdf8" transparent opacity={0.24} />
-        </mesh>
-
-        {/* Wireframe icosahedral halo */}
-        <Float speed={reducedMotion ? 0 : 1.1} floatIntensity={0.25} rotationIntensity={0.25}>
-          <mesh position={[-1.45, 1.05, -0.4]}>
-            <icosahedronGeometry args={[0.42, 0]} />
-            <meshPhysicalMaterial
-              color="#38bdf8"
-              wireframe
-              transparent
-              opacity={0.42}
-              roughness={0.2}
-            />
-          </mesh>
-        </Float>
-
-        {/* Faceted metallic gold octahedron shard */}
-        <Float speed={reducedMotion ? 0 : 1.4} floatIntensity={0.35} rotationIntensity={0.4}>
-          <mesh position={[1.55, 0.85, -0.3]} rotation={[0.5, 0.8, 0.2]}>
-            <octahedronGeometry args={[0.28, 0]} />
-            <meshPhysicalMaterial
-              color="#f5b041"
-              metalness={0.92}
-              roughness={0.14}
-              clearcoat={1}
-              emissive="#b45309"
-              emissiveIntensity={0.2}
-            />
-          </mesh>
-        </Float>
-
-        {/* Floating obsidian-glass torus knot accent */}
-        <Float speed={reducedMotion ? 0 : 1.25} floatIntensity={0.3} rotationIntensity={0.35}>
-          <mesh position={[1.35, -1.1, -0.45]} rotation={[0.4, 0.2, 0.7]}>
-            <torusKnotGeometry args={[0.24, 0.065, 64, 12]} />
-            <meshPhysicalMaterial
-              color="#1e293b"
-              metalness={0.85}
-              roughness={0.18}
-              iridescence={0.85}
-              clearcoat={1}
-            />
-          </mesh>
-        </Float>
-
-        {/* Cyan crystalline tetrahedron shard */}
-        <Float speed={reducedMotion ? 0 : 1.5} floatIntensity={0.28} rotationIntensity={0.35}>
-          <mesh position={[-1.35, -0.95, -0.25]} rotation={[0.7, 0.4, 0]}>
-            <tetrahedronGeometry args={[0.26, 0]} />
-            <meshPhysicalMaterial
-              color="#38bdf8"
-              metalness={0.75}
-              roughness={0.16}
-              clearcoat={1}
-              emissive="#0284c7"
-              emissiveIntensity={0.25}
-            />
-          </mesh>
-        </Float>
-      </group>
-    </group>
-  );
-}
-
 export function HeroThreeScene({ fullHeroOverlay = false }: { fullHeroOverlay?: boolean }) {
   const { supported, reducedMotion, isMobile, ready } = useWebGLReadiness();
   const { ref, inView } = useInView("200px");
@@ -949,12 +809,6 @@ export function HeroThreeScene({ fullHeroOverlay = false }: { fullHeroOverlay?: 
               <Lightformer form="rect" intensity={2.0} color="#f5b041" position={[5, 0, 3]} scale={[4, 3, 1]} target={[0, 0, 0]} />
               <Lightformer form="rect" intensity={1.8} color="#38bdf8" position={[-5, 0, 3]} scale={[4, 3, 1]} target={[0, 0, 0]} />
             </Environment>
-
-            <AbstractHeroGeometry
-              isDesktopWide={isDesktopWide && fullHeroOverlay}
-              reducedMotion={reducedMotion}
-              isMobile={isMobile}
-            />
 
             <HangingLanyardRig
               flipTarget={flipCount}

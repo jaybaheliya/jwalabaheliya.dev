@@ -24,17 +24,16 @@ const SECTION_NAMES: Record<string, string> = {
   experience: "03 // 10-YR FLIGHT LOG",
   work: "04 // ENTERPRISE MISSIONS",
   performance: "05 // TELEMETRY & VITALS",
-  "creative-lab": "06 // PARTICLE PORTRAIT",
-  "ai-workflow": "07 // AI CO-PILOT MATRIX",
-  recognition: "08 // KYOORIUS HONOR",
-  contact: "09 // COMMS UPLINK",
+  "ai-workflow": "06 // AI CO-PILOT MATRIX",
+  recognition: "07 // KYOORIUS HONOR",
+  contact: "08 // COMMS UPLINK",
 };
 
 const QUICK_QUERIES: { label: string; response: string }[] = [
   {
     label: "Tenure?",
     response:
-      "10 YEARS IN HTML5, CSS3, SCSS & JAVASCRIPT ES6+ · 2 YEARS PRODUCTION IN REACT.JS & NEXT.JS.",
+      "10 YEARS OF SENIOR FRONTEND ENGINEERING — REACT.JS, NEXT.JS, TYPESCRIPT, HTML5, CSS3, SCSS & JAVASCRIPT ES6+.",
   },
   {
     label: "Brands?",
@@ -207,7 +206,7 @@ export function JarvisHud() {
     synth.cancel();
     if (soundOn) playJarvisChime(580, 860);
     const utter = new SpeechSynthesisUtterance(
-      "Systems online. Jwala Baheliya is a Senior Frontend Developer based in Mumbai with ten years of experience in HTML, CSS, SCSS, and JavaScript, and two years in React, Next.js, and TypeScript. He has shipped web experiences for Godrej, Kotak Investment Banking, Tata Chemicals, Rustomjee, Shapoorji Pallonji, and VIP Bags, achieving twenty percent faster load times, ninety-plus Lighthouse scores, and a Kyoorius Design Award in 2023.",
+      "Systems online. Jwala Baheliya is a Senior Frontend Developer based in Mumbai with ten years of experience specializing in React, Next.js, TypeScript, HTML, CSS, SCSS, and JavaScript. He has shipped web experiences for Godrej, Kotak Investment Banking, Tata Chemicals, Rustomjee, Shapoorji Pallonji, and VIP Bags, achieving twenty percent faster load times, ninety-plus Lighthouse scores, and a Kyoorius Design Award in 2023.",
     );
     utter.rate = 1.02;
     utter.pitch = 0.94;
@@ -259,12 +258,12 @@ export function JarvisHud() {
                 <span className="font-semibold text-white">JWALA BAHELIYA</span>
               </div>
               <div className="flex items-center justify-between text-slate-400">
-                <span>UI / JS / SCSS</span>
+                <span>EXPERIENCE</span>
                 <span className="text-amber-300">10.0 YEARS VERIFIED</span>
               </div>
               <div className="flex items-center justify-between text-slate-400">
-                <span>REACT / NEXT.JS</span>
-                <span className="text-sky-300">2.0 YEARS PRODUCTION</span>
+                <span>CORE STACK</span>
+                <span className="text-sky-300">REACT · NEXT.JS · TS</span>
               </div>
               <div className="flex items-center justify-between text-slate-400">
                 <span>HONOR</span>
@@ -347,11 +346,11 @@ export function JarvisHud() {
                 type="button"
                 onClick={() => {
                   setPanelOpen(false);
-                  smoothScrollTo("creative-lab");
+                  smoothScrollTo("expertise");
                 }}
                 className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900/80 px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-slate-300 transition-colors hover:border-amber-400/50 hover:text-amber-200"
               >
-                <Activity className="h-3.5 w-3.5" /> 3D Portrait
+                <Activity className="h-3.5 w-3.5" /> 3D Stack
               </button>
             </div>
 

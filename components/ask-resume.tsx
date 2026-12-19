@@ -16,11 +16,11 @@ const SUGGESTIONS = [
 // so the chat still works when LOVABLE_API_KEY is out of credits or the
 // gateway is unreachable.
 const FACTS: { match: RegExp; answer: string }[] = [
-  { match: /(experience|years|how long)/i, answer: "Jwala has **10 years** of frontend experience in **HTML5, CSS3, SCSS & JavaScript** (since July 2016) and **2 years** of production experience in **React.js & Next.js** — currently at Bombay Design Centre, previously HRMantra and Technofra." },
+  { match: /(experience|years|how long)/i, answer: "Jwala has **10 years** of frontend engineering experience (since July 2016) specializing in **React.js, Next.js, TypeScript, HTML5, CSS3, SCSS & JavaScript ES6+** — currently at Bombay Design Centre, previously HRMantra and Technofra." },
   { match: /(hire|available|availability|open to|freelance|contract|join)/i, answer: "**Yes — open to Senior Frontend, React, Next.js & UI Engineer roles.** Based in Mumbai, India (IST). Reach him at **jaybaheliya@gmail.com**." },
   { match: /(contact|email|reach|phone|github|linkedin)/i, answer: "Email: **jaybaheliya@gmail.com** · GitHub: **github.com/jaybaheliya** · LinkedIn: **jwala-baheliya-a82a5411b**." },
-  { match: /(next\.?js|nextjs)/i, answer: "Yes — Jwala has **2 years** of production experience with Next.js and React.js alongside TypeScript, Material UI, shadcn/ui, Tailwind CSS, and Zustand, backed by 10 years of core HTML/CSS/SCSS/JS." },
-  { match: /(react|typescript|ts\b)/i, answer: "Jwala has **2 years** of React.js & Next.js production experience (with TypeScript, Tailwind, Material UI, shadcn/ui, Zustand) built on **10 years** of HTML5, CSS3, SCSS & JavaScript ES6+ mastery." },
+  { match: /(next\.?js|nextjs)/i, answer: "Yes — Jwala specializes in **Next.js and React.js** alongside TypeScript, Material UI, shadcn/ui, Tailwind CSS, and Zustand, backed by 10 years of frontend engineering." },
+  { match: /(react|typescript|ts\b)/i, answer: "Jwala specializes in **React.js, Next.js, and TypeScript** (with Tailwind, Material UI, shadcn/ui, Zustand) backed by **10 years** of HTML5, CSS3, SCSS & JavaScript ES6+ craftsmanship." },
   { match: /(three|3d|webgl|r3f|drei)/i, answer: "Three.js, React Three Fiber, and Drei are demonstrated as a **creative engineering capability** in this portfolio (interactive 3D hero, tech constellation, and WebGL lab)." },
   { match: /(skill|stack|tech|tools|ai)/i, answer: "**Frontend:** React.js, Next.js, TypeScript, Material UI, shadcn/ui, Tailwind CSS, Zustand, GSAP, Lottie, SVG/CSS. **AI Workflow:** Claude, ChatGPT, GitHub Copilot, Figma MCP Server." },
   { match: /(brand|client|company|worked|project)/i, answer: "Shipped for **Godrej, Kotak Investment Banking, Tata Chemicals, Shapoorji Pallonji, Rustomjee, VIP Bags, RMZ, Yes Bank, AU Bank** and more." },

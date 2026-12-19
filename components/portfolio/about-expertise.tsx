@@ -115,7 +115,7 @@ export function AboutSection() {
                 Over the past <strong className="text-foreground">10 years</strong> (since July 2016), I have built deep mastery in <strong className="text-foreground">HTML5, CSS3, SCSS, and JavaScript ES6+</strong>—starting at Technofra, leading enterprise SaaS UI workflows at HRMantra (250K+ active employees), and shipping flagship brand platforms at <strong className="text-foreground">Bombay Design Centre</strong>.
               </p>
               <p>
-                Over the last <strong className="text-foreground">2 years</strong>, I have paired those 10-year UI foundations with production <strong className="text-foreground">React.js, Next.js, and TypeScript</strong> engineering—translating Figma and Adobe XD systems into accessible, maintainable interfaces with 90+ Lighthouse performance.
+                Specializing in <strong className="text-foreground">React.js, Next.js, TypeScript, Material UI, shadcn/ui, Tailwind CSS, and Zustand</strong>, I translate Figma and Adobe XD design systems into accessible, maintainable interfaces with 90+ Lighthouse performance.
               </p>
             </GsapReveal>
 

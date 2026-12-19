@@ -159,7 +159,7 @@ export function CreativeEngineeringSection() {
             eyebrow="Creative Engineering · GPU Particle Morph"
             title="Custom GLSL shaders, interactive portrait particles, and"
             accentWord="real-time 3D morphing."
-            subtitle="Demonstrated directly in this portfolio by segmenting my portrait from its studio background into thousands of crisp 3D GPU points that swirl-morph into geometric forms via Quadratic Bézier shaders — complementing 10 years in HTML/CSS/SCSS/JS and 2 years of production React & Next.js."
+            subtitle="Demonstrated directly in this portfolio by segmenting my portrait from its studio background into thousands of crisp 3D GPU points that swirl-morph into geometric forms via Quadratic Bézier shaders — complementing 10 years of senior frontend engineering across enterprise web applications."
           />
         </GsapReveal>
 
@@ -417,7 +417,7 @@ export function AIWorkflowSection() {
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <GsapReveal>
           <SectionHeader
-            index="07"
+            index="06"
             eyebrow="AI-Augmented Engineering"
             title="Modern delivery velocity with"
             accentWord="AI-assisted workflows."
@@ -463,7 +463,7 @@ export function RecognitionSection() {
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <GsapReveal>
           <SectionHeader
-            index="08"
+            index="07"
             eyebrow="Recognition & Education"
             title="Design craft recognized by"
             accentWord="industry peers."

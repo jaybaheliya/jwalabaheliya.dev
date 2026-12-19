@@ -10,7 +10,6 @@ import { AboutSection, ExpertiseSection } from "@/components/portfolio/about-exp
 import { ExperienceSection, SelectedWorkSection } from "@/components/portfolio/experience-work";
 import {
   AIWorkflowSection,
-  CreativeEngineeringSection,
   PerformanceSection,
   RecognitionSection,
 } from "@/components/portfolio/performance-lab-ai-recognition";
@@ -31,7 +30,6 @@ export default function PortfolioPage() {
       <ExperienceSection />
       <SelectedWorkSection />
       <PerformanceSection />
-      <CreativeEngineeringSection />
       <AIWorkflowSection />
       <RecognitionSection />
       <ContactSection />

@@ -4,13 +4,13 @@ const RESUME_CONTEXT = `You are an assistant that answers questions about Jwala 
 
 === RESUME ===
 Name: Jwala Baheliya
-Role: Senior Frontend Developer | React.js | Next.js | UI Engineer (10 Years HTML5/CSS3/SCSS/JS, 2 Years React.js & Next.js)
+Role: Senior Frontend Developer | React.js | Next.js | UI Engineer (10 Years Experience)
 Location: Mumbai, India
 Email: jaybaheliya@gmail.com
 LinkedIn: https://www.linkedin.com/in/jwala-baheliya-a82a5411b/
 GitHub: https://github.com/jaybaheliya
 
-Summary: Senior Frontend Developer with 10 years of experience in HTML5, CSS3, SCSS, and JavaScript ES6+, including 2 years building responsive, accessible and high-performance web applications with React.js, Next.js, and TypeScript for enterprise brands.
+Summary: Frontend Developer specializing in React.js, Next.js, and TypeScript, with 10 years of experience building responsive, accessible and high-performance web applications for enterprise brands.
 
 Experience:
 - Web Developer, Bombay Design Centre (Apr 2021 – Present)

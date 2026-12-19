@@ -96,7 +96,7 @@ export function HeroSection() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
               </span>
-              10 Yrs HTML/CSS/JS/SCSS · 2 Yrs React &amp; Next.js
+              10 Years Experience · Senior Frontend Developer
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/50 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground backdrop-blur-md sm:text-[11px]">
               <MapPin className="h-3 w-3 text-accent" /> {PROFILE.location}
@@ -135,8 +135,8 @@ export function HeroSection() {
             className="mt-5 grid max-w-xl grid-cols-2 gap-2.5 sm:grid-cols-4"
           >
             {[
-              { k: "10 Yrs", v: "HTML · CSS · JS" },
-              { k: "2 Yrs", v: "React & Next.js" },
+              { k: "10 Yrs", v: "Frontend Craft" },
+              { k: "15+", v: "Enterprise Brands" },
               { k: "90+", v: "Lighthouse" },
               { k: "20%", v: "Faster Load" },
             ].map((stat) => (

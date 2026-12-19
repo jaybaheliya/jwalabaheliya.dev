@@ -13,12 +13,12 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://jwalabaheliya-dev.vercel.app"),
   title: "Jwala Baheliya — Senior Frontend Developer | React.js | Next.js | UI Engineer",
   description:
-    "Senior Frontend Developer with 10 years of experience in HTML5, CSS3, SCSS & JavaScript ES6+ and 2 years in React.js & Next.js, building responsive, accessible enterprise web applications.",
+    "Frontend Developer specializing in React.js, Next.js and TypeScript, with 10 years of experience building responsive, accessible and high-performance web applications for enterprise brands.",
   authors: [{ name: "Jwala Baheliya" }],
   openGraph: {
-    title: "Jwala Baheliya — Senior Frontend Developer | 10 Yrs UI/JS · 2 Yrs React/Next.js",
+    title: "Jwala Baheliya — Senior Frontend Developer | React.js · Next.js · 10 Years",
     description:
-      "10 years in HTML/CSS/SCSS/JS and 2 years in React.js & Next.js shipping interfaces for Rustomjee, Godrej, Kotak, Tata Chemicals, Shapoorji Pallonji, VIP Bags and more.",
+      "10 years of frontend engineering specializing in React.js, Next.js, TypeScript, HTML5, CSS3 & SCSS for Rustomjee, Godrej, Kotak, Tata Chemicals, Shapoorji Pallonji, VIP Bags and more.",
     type: "website",
     images: ["/jwala-baheliya.jpg"],
   },

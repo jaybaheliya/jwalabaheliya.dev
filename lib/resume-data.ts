@@ -13,7 +13,7 @@ export const PROFILE = {
   linkedin: "https://www.linkedin.com/in/jwala-baheliya-a82a5411b/",
   github: "https://github.com/jaybaheliya",
   summary:
-    "Senior Frontend Developer with 10 years of experience in HTML5, CSS3, SCSS, and JavaScript ES6+ — including 2 years building responsive, accessible, high-performance applications with React.js, Next.js, and TypeScript for enterprise brands.",
+    "Frontend Developer specializing in React.js, Next.js, and TypeScript, with 10 years of experience building responsive, accessible, and high-performance web applications for enterprise brands.",
   education: {
     degree: "B.Sc. Information Technology",
     institution: "Mumbai University",
@@ -29,8 +29,8 @@ export const PROFILE = {
 } as const;
 
 export const CORE_TECHNOLOGIES = [
-  { name: "React.js", category: "Frameworks", level: "2 Yrs Production", detail: "2 years building component architectures, hooks & reusable enterprise UI" },
-  { name: "Next.js", category: "Frameworks", level: "2 Yrs Production", detail: "2 years shipping App Router, SSR/SSG, SEO & route performance" },
+  { name: "React.js", category: "Frameworks", level: "Core Stack", detail: "Component architectures, hooks & reusable enterprise UI systems" },
+  { name: "Next.js", category: "Frameworks", level: "Core Stack", detail: "App Router, SSR/SSG, SEO & high-Lighthouse route performance" },
   { name: "TypeScript", category: "Languages", level: "Modern Stack", detail: "Strict type contracts, scalable UI APIs & zero-runtime-guesswork" },
   { name: "JavaScript ES6+", category: "Languages", level: "10 Yrs Mastery", detail: "10 years of async orchestration, DOM mastery & clean modular patterns" },
   { name: "HTML5", category: "Markup & Style", level: "10 Yrs Mastery", detail: "10 years of semantic structure, WCAG landmarks & cross-client email markup" },

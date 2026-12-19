@@ -40,7 +40,6 @@ export function CommandPalette() {
       { id: "nav-expertise", group: "Navigate", label: "Jump to Expertise & 3D Stack", hint: "G E", run: () => scrollTo("expertise") },
       { id: "nav-experience", group: "Navigate", label: "Jump to Career Timeline", hint: "G T", run: () => scrollTo("experience") },
       { id: "nav-work", group: "Navigate", label: "Jump to Selected Work", hint: "G W", run: () => scrollTo("work") },
-      { id: "nav-lab", group: "Navigate", label: "Jump to Creative Engineering Lab", hint: "G L", run: () => scrollTo("creative-lab") },
       { id: "nav-contact", group: "Navigate", label: "Jump to Contact", hint: "G C", run: () => scrollTo("contact") },
     ];
     const contact: Action[] = [

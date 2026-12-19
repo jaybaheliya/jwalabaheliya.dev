@@ -39,7 +39,7 @@ export function ContactSection() {
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <GsapReveal>
           <SectionHeader
-            index="09"
+            index="08"
             eyebrow="Contact"
             title="Ready to elevate your"
             accentWord="frontend architecture."
@@ -302,7 +302,6 @@ const RAIL_ITEMS = [
   { id: "experience", label: "Experience" },
   { id: "work", label: "Work" },
   { id: "performance", label: "Performance" },
-  { id: "creative-lab", label: "3D Lab" },
   { id: "ai-workflow", label: "AI Flow" },
   { id: "recognition", label: "Award" },
   { id: "contact", label: "Contact" },

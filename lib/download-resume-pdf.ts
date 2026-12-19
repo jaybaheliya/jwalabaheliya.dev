@@ -57,7 +57,7 @@ export async function downloadResumePdf() {
   // Header
   page.drawText(PROFILE.name, { x: marginX, y, size: 22, font: fontBold, color: dark });
   y -= 16;
-  page.drawText(`${PROFILE.title}  |  10 Yrs UI/JS/SCSS · 2 Yrs React & Next.js`, {
+  page.drawText(`${PROFILE.title}  |  10 Years Experience`, {
     x: marginX,
     y,
     size: 10.5,

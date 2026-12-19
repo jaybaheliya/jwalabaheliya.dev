@@ -15,7 +15,7 @@ export function MobileAppDock() {
   const [active, setActive] = useState<string>("top");
 
   useEffect(() => {
-    const ids = ["top", "about", "expertise", "experience", "work", "performance", "creative-lab", "contact"];
+    const ids = ["top", "about", "expertise", "experience", "work", "performance", "contact"];
     const els = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => Boolean(el));
     if (!els.length) return;
 
