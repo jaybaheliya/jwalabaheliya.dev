@@ -33,7 +33,7 @@ const RAW: Omit<Project, "slug">[] = [
     year: "2022 – Present",
     outcomes: [
       "Pixel-accurate frontend delivery across flagship corporate pages, property showcases, and campaign micro-sites",
-      "Lighthouse performance lifted into the 90+ tier on key marketing pages",
+      "Improved Core Web Vitals, asset budgets, and page responsiveness on key marketing pages",
       "Reusable gallery and enquiry components adopted across brand properties",
     ],
     architectureFocus: ["Component Reusability", "Core Web Vitals", "Responsive Galleries"],
@@ -141,10 +141,10 @@ const RAW: Omit<Project, "slug">[] = [
     year: "2023 – 2025",
     outcomes: [
       "Delivered enterprise-grade responsive layouts across desktop and mobile viewports",
-      "Maintained 90+ Lighthouse scores and clean Core Web Vitals profiles",
+      "Improved Core Web Vitals stability, semantic SEO structure, and mobile responsiveness",
       "Built accessible navigation and content modules for global audiences",
     ],
-    architectureFocus: ["Enterprise Design Fidelity", "Lighthouse 90+", "Responsive Systems"],
+    architectureFocus: ["Enterprise Design Fidelity", "Core Web Vitals", "Responsive Systems"],
   },
 ];
 

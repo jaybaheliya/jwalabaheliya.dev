@@ -16,19 +16,19 @@ function createBusinessCardFrontTexture(isLight: boolean): THREE.CanvasTexture {
 
   const bg = ctx.createLinearGradient(0, 0, w, h);
   if (isLight) {
-    bg.addColorStop(0, "#ffffff");
-    bg.addColorStop(0.55, "#f8fafc");
-    bg.addColorStop(1, "#eff6ff");
+    bg.addColorStop(0, "#0b1a3d");
+    bg.addColorStop(0.55, "#122758");
+    bg.addColorStop(1, "#091533");
   } else {
-    bg.addColorStop(0, "#080d18");
-    bg.addColorStop(0.55, "#0f172a");
-    bg.addColorStop(1, "#060a14");
+    bg.addColorStop(0, "#0b193b");
+    bg.addColorStop(0.55, "#112454");
+    bg.addColorStop(1, "#091430");
   }
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
 
   // Blueprint grid
-  ctx.strokeStyle = isLight ? "rgba(37, 99, 235, 0.06)" : "rgba(148, 163, 184, 0.08)";
+  ctx.strokeStyle = isLight ? "rgba(96, 165, 250, 0.08)" : "rgba(148, 163, 184, 0.08)";
   ctx.lineWidth = 1.5;
   for (let x = 48; x < w; x += 48) {
     ctx.beginPath();
@@ -46,10 +46,10 @@ function createBusinessCardFrontTexture(isLight: boolean): THREE.CanvasTexture {
   // Diagonal holographic foil accent
   const foil = ctx.createLinearGradient(0, 0, w, h);
   if (isLight) {
-    foil.addColorStop(0, "rgba(37, 99, 235, 0)");
-    foil.addColorStop(0.55, "rgba(37, 99, 235, 0.06)");
-    foil.addColorStop(0.75, "rgba(79, 70, 229, 0.08)");
-    foil.addColorStop(1, "rgba(79, 70, 229, 0)");
+    foil.addColorStop(0, "rgba(59, 130, 246, 0)");
+    foil.addColorStop(0.55, "rgba(59, 130, 246, 0.14)");
+    foil.addColorStop(0.75, "rgba(56, 189, 248, 0.12)");
+    foil.addColorStop(1, "rgba(56, 189, 248, 0)");
   } else {
     foil.addColorStop(0, "rgba(245, 176, 65, 0)");
     foil.addColorStop(0.55, "rgba(245, 176, 65, 0.1)");
@@ -60,63 +60,63 @@ function createBusinessCardFrontTexture(isLight: boolean): THREE.CanvasTexture {
   ctx.fillRect(0, 0, w, h);
 
   // Outer trim
-  ctx.strokeStyle = isLight ? "rgba(37, 99, 235, 0.25)" : "rgba(245, 176, 65, 0.32)";
+  ctx.strokeStyle = isLight ? "rgba(96, 165, 250, 0.34)" : "rgba(245, 176, 65, 0.32)";
   ctx.lineWidth = 2.5;
   ctx.strokeRect(24, 24, w - 48, h - 48);
 
   // Top row: JB emblem + Status + vCard tag
-  ctx.fillStyle = isLight ? "rgba(37, 99, 235, 0.1)" : "rgba(245, 176, 65, 0.14)";
+  ctx.fillStyle = isLight ? "rgba(59, 130, 246, 0.18)" : "rgba(245, 176, 65, 0.14)";
   ctx.beginPath();
   ctx.roundRect(58, 56, 76, 76, 18);
   ctx.fill();
-  ctx.strokeStyle = isLight ? "rgba(37, 99, 235, 0.45)" : "rgba(245, 176, 65, 0.55)";
+  ctx.strokeStyle = isLight ? "rgba(96, 165, 250, 0.55)" : "rgba(245, 176, 65, 0.55)";
   ctx.lineWidth = 2;
   ctx.stroke();
 
-  ctx.fillStyle = isLight ? "#2563eb" : "#f5b041";
+  ctx.fillStyle = isLight ? "#93c5fd" : "#f5b041";
   ctx.font = "800 36px sans-serif";
   ctx.fillText("JB", 72, 107);
 
-  ctx.fillStyle = isLight ? "#10b981" : "#34d399";
+  ctx.fillStyle = "#34d399";
   ctx.beginPath();
   ctx.arc(170, 94, 7, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = isLight ? "#1d4ed8" : "#7dd3fc";
+  ctx.fillStyle = isLight ? "#93c5fd" : "#7dd3fc";
   ctx.font = "600 20px monospace";
   ctx.fillText("OPEN TO SENIOR ROLES", 190, 101);
 
-  ctx.fillStyle = "#64748b";
+  ctx.fillStyle = "#94a3b8";
   ctx.font = "600 20px monospace";
   ctx.fillText("VCARD // 2026", 815, 101);
 
   // Center-left identity
-  ctx.fillStyle = isLight ? "#0f172a" : "#ffffff";
+  ctx.fillStyle = "#ffffff";
   ctx.font = "800 66px sans-serif";
   ctx.fillText("Jwala Baheliya", 58, 305);
 
-  ctx.fillStyle = isLight ? "#2563eb" : "#f5b041";
+  ctx.fillStyle = isLight ? "#60a5fa" : "#f5b041";
   ctx.font = "600 28px sans-serif";
   ctx.fillText("Senior Frontend Developer | React.js · Next.js · TypeScript", 58, 355);
 
   // Bottom bar
-  ctx.strokeStyle = isLight ? "rgba(15, 23, 42, 0.14)" : "rgba(148, 163, 184, 0.22)";
+  ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
   ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.moveTo(58, 425);
   ctx.lineTo(w - 58, 425);
   ctx.stroke();
 
-  ctx.fillStyle = isLight ? "#334155" : "#cbd5e1";
+  ctx.fillStyle = "#e2e8f0";
   ctx.font = "500 22px monospace";
   ctx.fillText("10 YEARS  ·  MUMBAI, INDIA  ·  JAYBAHELIYA@GMAIL.COM", 58, 480);
 
-  ctx.fillStyle = isLight ? "rgba(37, 99, 235, 0.08)" : "rgba(56, 189, 248, 0.14)";
+  ctx.fillStyle = isLight ? "rgba(59, 130, 246, 0.18)" : "rgba(56, 189, 248, 0.14)";
   ctx.beginPath();
   ctx.roundRect(742, 444, 224, 52, 26);
   ctx.fill();
-  ctx.strokeStyle = isLight ? "rgba(37, 99, 235, 0.35)" : "rgba(56, 189, 248, 0.45)";
+  ctx.strokeStyle = isLight ? "rgba(96, 165, 250, 0.45)" : "rgba(56, 189, 248, 0.45)";
   ctx.stroke();
-  ctx.fillStyle = isLight ? "#1d4ed8" : "#7dd3fc";
+  ctx.fillStyle = isLight ? "#93c5fd" : "#7dd3fc";
   ctx.font = "600 18px monospace";
   ctx.fillText("DRAG · CLICK QR", 772, 476);
 
@@ -140,36 +140,36 @@ function createBusinessCardBackTexture(
 
   const bg = ctx.createLinearGradient(0, 0, w, h);
   if (isLight) {
-    bg.addColorStop(0, "#ffffff");
-    bg.addColorStop(1, "#eff6ff");
+    bg.addColorStop(0, "#0b1a3d");
+    bg.addColorStop(1, "#122758");
   } else {
-    bg.addColorStop(0, "#050914");
-    bg.addColorStop(1, "#0d1526");
+    bg.addColorStop(0, "#091430");
+    bg.addColorStop(1, "#112454");
   }
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
 
-  ctx.strokeStyle = isLight ? "rgba(37, 99, 235, 0.25)" : "rgba(56, 189, 248, 0.32)";
+  ctx.strokeStyle = isLight ? "rgba(96, 165, 250, 0.34)" : "rgba(56, 189, 248, 0.32)";
   ctx.lineWidth = 2.5;
   ctx.strokeRect(24, 24, w - 48, h - 48);
 
-  ctx.fillStyle = isLight ? "#2563eb" : "#38bdf8";
+  ctx.fillStyle = isLight ? "#60a5fa" : "#38bdf8";
   ctx.font = "600 22px monospace";
   ctx.fillText("SCAN TO SAVE CONTACT", 64, 110);
 
-  ctx.fillStyle = isLight ? "#0f172a" : "#ffffff";
+  ctx.fillStyle = "#ffffff";
   ctx.font = "700 44px sans-serif";
   ctx.fillText("Jwala Baheliya", 64, 182);
 
-  ctx.fillStyle = isLight ? "#334155" : "#cbd5e1";
+  ctx.fillStyle = "#e2e8f0";
   ctx.font = "500 26px monospace";
   ctx.fillText("jaybaheliya@gmail.com", 64, 260);
   ctx.fillText("+91 90296 52067", 64, 312);
 
-  ctx.fillStyle = isLight ? "#2563eb" : "#f5b041";
+  ctx.fillStyle = isLight ? "#60a5fa" : "#f5b041";
   ctx.font = "500 23px monospace";
   ctx.fillText("jwalabaheliya-dev.vercel.app", 64, 392);
-  ctx.fillStyle = "#64748b";
+  ctx.fillStyle = "#94a3b8";
   ctx.font = "500 21px monospace";
   ctx.fillText("github.com/jaybaheliya", 64, 438);
   ctx.fillText("Mumbai, India · Remote", 64, 484);
@@ -179,11 +179,6 @@ function createBusinessCardBackTexture(
   ctx.beginPath();
   ctx.roundRect(664, 127, 292, 292, 24);
   ctx.fill();
-  if (isLight) {
-    ctx.strokeStyle = "rgba(15, 23, 42, 0.14)";
-    ctx.lineWidth = 2;
-    ctx.stroke();
-  }
 
   if (qrCanvas && qrCanvas.width > 0) {
     ctx.drawImage(qrCanvas, 686, 149, 248, 248);
@@ -314,13 +309,13 @@ function InteractiveCardMesh({
       >
         <RoundedBox args={[3.35, 1.94, 0.09]} radius={0.12} smoothness={6}>
           <meshPhysicalMaterial
-            color={isLight ? "#e2e8f0" : "#0f172a"}
-            metalness={isLight ? 0.38 : 0.88}
-            roughness={isLight ? 0.26 : 0.18}
+            color={isLight ? "#102352" : "#0e1f4a"}
+            metalness={0.82}
+            roughness={0.2}
             clearcoat={1}
             clearcoatRoughness={0.08}
-            iridescence={isLight ? 0.25 : 0.65}
-            envMapIntensity={isLight ? 1.15 : 1.8}
+            iridescence={0.55}
+            envMapIntensity={isLight ? 1.45 : 1.8}
           />
         </RoundedBox>
 
@@ -328,8 +323,8 @@ function InteractiveCardMesh({
           <planeGeometry args={[3.2, 1.82]} />
           <meshPhysicalMaterial
             map={frontTex}
-            roughness={isLight ? 0.34 : 0.26}
-            metalness={isLight ? 0.06 : 0.22}
+            roughness={0.26}
+            metalness={0.2}
             clearcoat={0.85}
             clearcoatRoughness={0.1}
           />
@@ -339,8 +334,8 @@ function InteractiveCardMesh({
           <planeGeometry args={[3.2, 1.82]} />
           <meshPhysicalMaterial
             map={backTex}
-            roughness={isLight ? 0.34 : 0.26}
-            metalness={isLight ? 0.06 : 0.22}
+            roughness={0.26}
+            metalness={0.2}
             clearcoat={0.85}
             clearcoatRoughness={0.1}
           />

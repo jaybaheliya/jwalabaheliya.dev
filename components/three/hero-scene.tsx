@@ -18,18 +18,18 @@ function drawFrontCard(
 
   const bg = ctx.createLinearGradient(0, 0, w, h);
   if (isLight) {
-    bg.addColorStop(0, "#ffffff");
-    bg.addColorStop(0.55, "#f8fafc");
-    bg.addColorStop(1, "#eff6ff");
+    bg.addColorStop(0, "#0b1a3d");
+    bg.addColorStop(0.55, "#122758");
+    bg.addColorStop(1, "#091533");
   } else {
-    bg.addColorStop(0, "#0b101b");
-    bg.addColorStop(0.55, "#111827");
-    bg.addColorStop(1, "#090d16");
+    bg.addColorStop(0, "#0b193b");
+    bg.addColorStop(0.55, "#112454");
+    bg.addColorStop(1, "#091430");
   }
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
 
-  ctx.strokeStyle = isLight ? "rgba(37, 99, 235, 0.055)" : "rgba(148, 163, 184, 0.06)";
+  ctx.strokeStyle = isLight ? "rgba(96, 165, 250, 0.08)" : "rgba(148, 163, 184, 0.07)";
   ctx.lineWidth = 2;
   for (let x = 64; x < w; x += 64) {
     ctx.beginPath();
@@ -46,49 +46,49 @@ function drawFrontCard(
 
   const foil = ctx.createLinearGradient(0, 220, w, 980);
   if (isLight) {
-    foil.addColorStop(0, "rgba(37, 99, 235, 0)");
-    foil.addColorStop(0.45, "rgba(37, 99, 235, 0.06)");
-    foil.addColorStop(0.55, "rgba(79, 70, 229, 0.07)");
-    foil.addColorStop(1, "rgba(79, 70, 229, 0)");
+    foil.addColorStop(0, "rgba(59, 130, 246, 0)");
+    foil.addColorStop(0.45, "rgba(59, 130, 246, 0.14)");
+    foil.addColorStop(0.55, "rgba(56, 189, 248, 0.12)");
+    foil.addColorStop(1, "rgba(56, 189, 248, 0)");
   } else {
     foil.addColorStop(0, "rgba(245, 176, 65, 0)");
-    foil.addColorStop(0.45, "rgba(245, 176, 65, 0.09)");
-    foil.addColorStop(0.55, "rgba(56, 189, 248, 0.1)");
+    foil.addColorStop(0.45, "rgba(245, 176, 65, 0.1)");
+    foil.addColorStop(0.55, "rgba(56, 189, 248, 0.11)");
     foil.addColorStop(1, "rgba(56, 189, 248, 0)");
   }
   ctx.fillStyle = foil;
   ctx.fillRect(0, 0, w, h);
 
-  ctx.strokeStyle = isLight ? "rgba(37, 99, 235, 0.25)" : "rgba(245, 176, 65, 0.28)";
+  ctx.strokeStyle = isLight ? "rgba(96, 165, 250, 0.3)" : "rgba(245, 176, 65, 0.28)";
   ctx.lineWidth = 3;
   ctx.strokeRect(36, 36, w - 72, h - 72);
 
   // Lanyard slot cutout
-  ctx.fillStyle = isLight ? "#e2e8f0" : "#05070c";
-  ctx.strokeStyle = isLight ? "rgba(100, 116, 139, 0.45)" : "rgba(226, 232, 240, 0.35)";
+  ctx.fillStyle = "#060e24";
+  ctx.strokeStyle = isLight ? "rgba(147, 197, 253, 0.45)" : "rgba(226, 232, 240, 0.35)";
   ctx.lineWidth = 4;
   ctx.beginPath();
   ctx.roundRect(w / 2 - 76, 58, 152, 28, 14);
   ctx.fill();
   ctx.stroke();
 
-  ctx.fillStyle = isLight ? "rgba(37, 99, 235, 0.09)" : "rgba(245, 176, 65, 0.14)";
+  ctx.fillStyle = isLight ? "rgba(59, 130, 246, 0.18)" : "rgba(245, 176, 65, 0.14)";
   ctx.beginPath();
   ctx.roundRect(80, 140, 390, 56, 28);
   ctx.fill();
-  ctx.strokeStyle = isLight ? "rgba(37, 99, 235, 0.35)" : "rgba(245, 176, 65, 0.45)";
+  ctx.strokeStyle = isLight ? "rgba(96, 165, 250, 0.5)" : "rgba(245, 176, 65, 0.45)";
   ctx.lineWidth = 2;
   ctx.stroke();
 
-  ctx.fillStyle = isLight ? "#1d4ed8" : "#f5b041";
+  ctx.fillStyle = isLight ? "#93c5fd" : "#f5b041";
   ctx.font = "600 24px monospace";
   ctx.fillText("ID // JB-2026-SFE", 110, 176);
 
-  ctx.fillStyle = isLight ? "#10b981" : "#34d399";
+  ctx.fillStyle = "#34d399";
   ctx.beginPath();
   ctx.arc(730, 168, 10, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = isLight ? "#0f172a" : "#e2e8f0";
+  ctx.fillStyle = "#e2e8f0";
   ctx.font = "600 22px monospace";
   ctx.fillText("OPEN TO ROLES", 754, 176);
 
@@ -101,7 +101,7 @@ function drawFrontCard(
   ctx.beginPath();
   ctx.arc(avatarCx, avatarCy, avatarR, 0, Math.PI * 2);
   ctx.closePath();
-  ctx.fillStyle = isLight ? "rgba(15, 23, 42, 0.05)" : "rgba(255,255,255,0.05)";
+  ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
   ctx.fill();
   ctx.clip();
 
@@ -114,53 +114,53 @@ function drawFrontCard(
     const dh = ih * scale;
     ctx.drawImage(photo, avatarCx - dw / 2, avatarCy - dh / 2, dw, dh);
   } else {
-    ctx.fillStyle = isLight ? "#2563eb" : "#f5b041";
+    ctx.fillStyle = isLight ? "#60a5fa" : "#f5b041";
     ctx.font = "800 64px sans-serif";
     ctx.fillText("JB", avatarCx - 44, avatarCy + 22);
   }
   ctx.restore();
 
   // Crisp accent rim ring around circular avatar
-  ctx.strokeStyle = isLight ? "#2563eb" : "#f5b041";
+  ctx.strokeStyle = isLight ? "#60a5fa" : "#f5b041";
   ctx.lineWidth = 5;
   ctx.beginPath();
   ctx.arc(avatarCx, avatarCy, avatarR + 2, 0, Math.PI * 2);
   ctx.stroke();
 
   // Small JB badge pill on avatar bottom-right
-  ctx.fillStyle = isLight ? "#ffffff" : "#0b101b";
+  ctx.fillStyle = "#091533";
   ctx.beginPath();
   ctx.arc(avatarCx + 60, avatarCy + 60, 24, 0, Math.PI * 2);
   ctx.fill();
-  ctx.strokeStyle = isLight ? "#2563eb" : "#f5b041";
+  ctx.strokeStyle = isLight ? "#60a5fa" : "#f5b041";
   ctx.lineWidth = 3;
   ctx.stroke();
-  ctx.fillStyle = isLight ? "#2563eb" : "#f5b041";
+  ctx.fillStyle = isLight ? "#93c5fd" : "#f5b041";
   ctx.font = "800 18px sans-serif";
   ctx.fillText("JB", avatarCx + 48, avatarCy + 66);
 
-  ctx.fillStyle = isLight ? "#64748b" : "#94a3b8";
+  ctx.fillStyle = "#94a3b8";
   ctx.font = "600 22px monospace";
   ctx.fillText("SENIOR FRONTEND · UI ENGINEER", 292, 294);
-  ctx.fillStyle = isLight ? "#0f172a" : "#ffffff";
+  ctx.fillStyle = "#ffffff";
   ctx.font = "800 58px sans-serif";
   ctx.fillText("10 YEARS", 292, 360);
-  ctx.fillStyle = isLight ? "#2563eb" : "#38bdf8";
+  ctx.fillStyle = isLight ? "#60a5fa" : "#38bdf8";
   ctx.font = "500 24px monospace";
   ctx.fillText("2016 — PRESENT · MUMBAI", 292, 398);
 
-  ctx.fillStyle = isLight ? "#0f172a" : "#f8fafc";
+  ctx.fillStyle = "#f8fafc";
   ctx.font = "800 94px sans-serif";
   ctx.fillText("JWALA", 80, 560);
-  ctx.fillStyle = isLight ? "#2563eb" : "#f5b041";
+  ctx.fillStyle = isLight ? "#60a5fa" : "#f5b041";
   ctx.font = "800 94px sans-serif";
   ctx.fillText("BAHELIYA", 80, 658);
 
-  ctx.fillStyle = isLight ? "#334155" : "#cbd5e1";
+  ctx.fillStyle = "#cbd5e1";
   ctx.font = "500 32px sans-serif";
   ctx.fillText("Senior Frontend Developer | UI Engineer", 80, 722);
 
-  ctx.strokeStyle = isLight ? "rgba(15, 23, 42, 0.12)" : "rgba(148, 163, 184, 0.25)";
+  ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(80, 774);
@@ -171,32 +171,32 @@ function drawFrontCard(
     ["CORE STACK", "React.js · Next.js · TypeScript"],
     ["UI SYSTEMS", "Tailwind · Material UI · shadcn/ui"],
     ["STATE / MOTION", "Zustand · GSAP · Lottie · SVG"],
-    ["PERFORMANCE", "20% Faster · 90+ Lighthouse"],
+    ["PERFORMANCE", "20% Faster · +15% Retention"],
     ["RECOGNITION", "Kyoorius Design Award 2023"],
   ];
 
   let sy = 842;
   for (const [k, v] of specs) {
-    ctx.fillStyle = isLight ? "#64748b" : "#64748b";
+    ctx.fillStyle = isLight ? "#93c5fd" : "#94a3b8";
     ctx.font = "600 21px monospace";
     ctx.fillText(k, 80, sy);
-    ctx.fillStyle = isLight ? "#0f172a" : "#f1f5f9";
+    ctx.fillStyle = "#f8fafc";
     ctx.font = "600 30px sans-serif";
     ctx.fillText(v, 340, sy);
     sy += 82;
   }
 
-  ctx.fillStyle = isLight ? "rgba(37, 99, 235, 0.07)" : "rgba(245, 176, 65, 0.1)";
+  ctx.fillStyle = isLight ? "rgba(59, 130, 246, 0.16)" : "rgba(245, 176, 65, 0.1)";
   ctx.beginPath();
   ctx.roundRect(80, 1270, w - 160, 118, 24);
   ctx.fill();
-  ctx.strokeStyle = isLight ? "rgba(37, 99, 235, 0.25)" : "rgba(245, 176, 65, 0.3)";
+  ctx.strokeStyle = isLight ? "rgba(96, 165, 250, 0.4)" : "rgba(245, 176, 65, 0.3)";
   ctx.stroke();
 
-  ctx.fillStyle = isLight ? "#1d4ed8" : "#f5b041";
+  ctx.fillStyle = isLight ? "#93c5fd" : "#f5b041";
   ctx.font = "600 22px monospace";
   ctx.fillText("GRAB & DRAG · FLICK · CLICK TO FLIP", 116, 1320);
-  ctx.fillStyle = isLight ? "#475569" : "#94a3b8";
+  ctx.fillStyle = "#cbd5e1";
   ctx.font = "500 22px monospace";
   ctx.fillText("jwalabaheliya-dev.vercel.app", 116, 1360);
 }
@@ -229,18 +229,18 @@ function createCardFaceTexture(side: "front" | "back", isLight: boolean): THREE.
 
   const bg = ctx.createLinearGradient(0, 0, w, h);
   if (isLight) {
-    bg.addColorStop(0, "#ffffff");
-    bg.addColorStop(0.55, "#f8fafc");
-    bg.addColorStop(1, "#eff6ff");
+    bg.addColorStop(0, "#0b1a3d");
+    bg.addColorStop(0.55, "#122758");
+    bg.addColorStop(1, "#091533");
   } else {
-    bg.addColorStop(0, "#0b101b");
-    bg.addColorStop(0.55, "#111827");
-    bg.addColorStop(1, "#090d16");
+    bg.addColorStop(0, "#0b193b");
+    bg.addColorStop(0.55, "#112454");
+    bg.addColorStop(1, "#091430");
   }
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
 
-  ctx.strokeStyle = isLight ? "rgba(37, 99, 235, 0.055)" : "rgba(148, 163, 184, 0.06)";
+  ctx.strokeStyle = isLight ? "rgba(96, 165, 250, 0.08)" : "rgba(148, 163, 184, 0.07)";
   ctx.lineWidth = 2;
   for (let x = 64; x < w; x += 64) {
     ctx.beginPath();
@@ -257,40 +257,40 @@ function createCardFaceTexture(side: "front" | "back", isLight: boolean): THREE.
 
   const foil = ctx.createLinearGradient(0, 220, w, 980);
   if (isLight) {
-    foil.addColorStop(0, "rgba(37, 99, 235, 0)");
-    foil.addColorStop(0.45, "rgba(37, 99, 235, 0.06)");
-    foil.addColorStop(0.55, "rgba(79, 70, 229, 0.07)");
-    foil.addColorStop(1, "rgba(79, 70, 229, 0)");
+    foil.addColorStop(0, "rgba(59, 130, 246, 0)");
+    foil.addColorStop(0.45, "rgba(59, 130, 246, 0.14)");
+    foil.addColorStop(0.55, "rgba(56, 189, 248, 0.12)");
+    foil.addColorStop(1, "rgba(56, 189, 248, 0)");
   } else {
     foil.addColorStop(0, "rgba(245, 176, 65, 0)");
-    foil.addColorStop(0.45, "rgba(245, 176, 65, 0.09)");
-    foil.addColorStop(0.55, "rgba(56, 189, 248, 0.1)");
+    foil.addColorStop(0.45, "rgba(245, 176, 65, 0.1)");
+    foil.addColorStop(0.55, "rgba(56, 189, 248, 0.11)");
     foil.addColorStop(1, "rgba(56, 189, 248, 0)");
   }
   ctx.fillStyle = foil;
   ctx.fillRect(0, 0, w, h);
 
-  ctx.strokeStyle = isLight ? "rgba(37, 99, 235, 0.25)" : "rgba(245, 176, 65, 0.28)";
+  ctx.strokeStyle = isLight ? "rgba(96, 165, 250, 0.3)" : "rgba(245, 176, 65, 0.28)";
   ctx.lineWidth = 3;
   ctx.strokeRect(36, 36, w - 72, h - 72);
 
-  ctx.fillStyle = isLight ? "#e2e8f0" : "#05070c";
-  ctx.strokeStyle = isLight ? "rgba(100, 116, 139, 0.45)" : "rgba(226, 232, 240, 0.35)";
+  ctx.fillStyle = "#060e24";
+  ctx.strokeStyle = isLight ? "rgba(147, 197, 253, 0.45)" : "rgba(226, 232, 240, 0.35)";
   ctx.lineWidth = 4;
   ctx.beginPath();
   ctx.roundRect(w / 2 - 76, 58, 152, 28, 14);
   ctx.fill();
   ctx.stroke();
 
-  ctx.fillStyle = isLight ? "#2563eb" : "#38bdf8";
+  ctx.fillStyle = isLight ? "#60a5fa" : "#38bdf8";
   ctx.font = "600 24px monospace";
   ctx.fillText("CREDENTIALS // BACK", 80, 176);
 
-  ctx.fillStyle = isLight ? "#0f172a" : "#f8fafc";
+  ctx.fillStyle = "#f8fafc";
   ctx.font = "800 56px sans-serif";
   ctx.fillText("Enterprise Impact", 80, 275);
 
-  ctx.fillStyle = "#64748b";
+  ctx.fillStyle = isLight ? "#93c5fd" : "#94a3b8";
   ctx.font = "600 22px monospace";
   ctx.fillText("SELECTED CLIENTS", 80, 355);
 
@@ -305,43 +305,43 @@ function createCardFaceTexture(side: "front" | "back", isLight: boolean): THREE.
   ];
   let cy = 415;
   for (const c of clients) {
-    ctx.fillStyle = isLight ? "#2563eb" : "#f5b041";
+    ctx.fillStyle = isLight ? "#60a5fa" : "#f5b041";
     ctx.font = "700 26px sans-serif";
     ctx.fillText("◆", 80, cy);
-    ctx.fillStyle = isLight ? "#0f172a" : "#e2e8f0";
+    ctx.fillStyle = "#e2e8f0";
     ctx.font = "600 30px sans-serif";
     ctx.fillText(c, 126, cy);
     cy += 62;
   }
 
-  ctx.fillStyle = isLight ? "rgba(37, 99, 235, 0.08)" : "rgba(56, 189, 248, 0.1)";
+  ctx.fillStyle = isLight ? "rgba(59, 130, 246, 0.14)" : "rgba(56, 189, 248, 0.1)";
   ctx.beginPath();
   ctx.roundRect(80, 880, w - 160, 170, 24);
   ctx.fill();
-  ctx.strokeStyle = isLight ? "rgba(37, 99, 235, 0.25)" : "rgba(56, 189, 248, 0.35)";
+  ctx.strokeStyle = isLight ? "rgba(96, 165, 250, 0.38)" : "rgba(56, 189, 248, 0.35)";
   ctx.stroke();
 
-  ctx.fillStyle = isLight ? "#1d4ed8" : "#38bdf8";
+  ctx.fillStyle = isLight ? "#93c5fd" : "#38bdf8";
   ctx.font = "600 22px monospace";
   ctx.fillText("AI-AUGMENTED WORKFLOW", 116, 932);
-  ctx.fillStyle = isLight ? "#0f172a" : "#f8fafc";
+  ctx.fillStyle = "#f8fafc";
   ctx.font = "600 30px sans-serif";
   ctx.fillText("Claude · ChatGPT · Copilot · Figma MCP", 116, 992);
 
-  ctx.fillStyle = "#64748b";
+  ctx.fillStyle = isLight ? "#93c5fd" : "#94a3b8";
   ctx.font = "600 22px monospace";
   ctx.fillText("EDUCATION", 80, 1130);
-  ctx.fillStyle = isLight ? "#0f172a" : "#f8fafc";
+  ctx.fillStyle = "#f8fafc";
   ctx.font = "600 30px sans-serif";
   ctx.fillText("B.Sc. Information Technology · Mumbai Univ.", 80, 1180);
 
-  ctx.fillStyle = "#64748b";
+  ctx.fillStyle = isLight ? "#93c5fd" : "#94a3b8";
   ctx.font = "600 22px monospace";
   ctx.fillText("DIRECT CONTACT", 80, 1265);
-  ctx.fillStyle = isLight ? "#2563eb" : "#f5b041";
+  ctx.fillStyle = isLight ? "#60a5fa" : "#f5b041";
   ctx.font = "600 30px monospace";
   ctx.fillText("jaybaheliya@gmail.com", 80, 1318);
-  ctx.fillStyle = isLight ? "#334155" : "#cbd5e1";
+  ctx.fillStyle = "#cbd5e1";
   ctx.font = "500 24px monospace";
   ctx.fillText("github.com/jaybaheliya", 80, 1364);
 
@@ -355,13 +355,13 @@ function createLanyardTexture(isLight: boolean): THREE.CanvasTexture {
   canvas.height = 128;
   const ctx = canvas.getContext("2d")!;
 
-  ctx.fillStyle = isLight ? "#e2e8f0" : "#0f172a";
+  ctx.fillStyle = isLight ? "#0f224d" : "#0e204a";
   ctx.fillRect(0, 0, 512, 128);
-  ctx.fillStyle = isLight ? "#2563eb" : "#f5b041";
+  ctx.fillStyle = isLight ? "#3b82f6" : "#f5b041";
   ctx.fillRect(0, 8, 512, 7);
   ctx.fillRect(0, 113, 512, 7);
 
-  ctx.fillStyle = isLight ? "#0f172a" : "rgba(248, 250, 252, 0.85)";
+  ctx.fillStyle = "rgba(248, 250, 252, 0.92)";
   ctx.font = "700 26px monospace";
   ctx.fillText("JWALA BAHELIYA  ·  SENIOR FRONTEND  ·  10 YRS", 18, 74);
 
@@ -721,30 +721,30 @@ function HangingLanyardRig({
         <mesh position={[0, 0.04, 0]}>
           <torusGeometry args={[0.1, 0.022, 14, 32]} />
           <meshStandardMaterial
-            color={isLight ? "#94a3b8" : "#e2e8f0"}
-            metalness={isLight ? 0.65 : 0.95}
-            roughness={0.22}
+            color="#cbd5e1"
+            metalness={0.92}
+            roughness={0.2}
           />
         </mesh>
 
         <mesh position={[0, -0.1, 0]}>
           <boxGeometry args={[0.34, 0.16, 0.12]} />
           <meshStandardMaterial
-            color={isLight ? "#cbd5e1" : "#1e293b"}
-            metalness={isLight ? 0.48 : 0.85}
-            roughness={0.26}
+            color={isLight ? "#172d63" : "#152859"}
+            metalness={0.82}
+            roughness={0.24}
           />
         </mesh>
 
         <group position={[0, -1.45, 0]}>
           <RoundedBox args={[1.92, 2.78, 0.065]} radius={0.12} smoothness={6}>
             <meshPhysicalMaterial
-              color={isLight ? "#e2e8f0" : "#0f172a"}
-              metalness={isLight ? 0.35 : 0.78}
-              roughness={isLight ? 0.28 : 0.22}
+              color={isLight ? "#102352" : "#0e1f4a"}
+              metalness={0.75}
+              roughness={0.22}
               clearcoat={1}
               clearcoatRoughness={0.1}
-              envMapIntensity={isLight ? 1.1 : 1.6}
+              envMapIntensity={isLight ? 1.35 : 1.6}
             />
           </RoundedBox>
 
@@ -752,8 +752,8 @@ function HangingLanyardRig({
             <planeGeometry args={[1.82, 2.66]} />
             <meshPhysicalMaterial
               map={frontTex}
-              roughness={isLight ? 0.36 : 0.28}
-              metalness={isLight ? 0.06 : 0.2}
+              roughness={0.28}
+              metalness={0.18}
               clearcoat={0.75}
               clearcoatRoughness={0.14}
             />
@@ -763,8 +763,8 @@ function HangingLanyardRig({
             <planeGeometry args={[1.82, 2.66]} />
             <meshPhysicalMaterial
               map={backTex}
-              roughness={isLight ? 0.36 : 0.28}
-              metalness={isLight ? 0.06 : 0.2}
+              roughness={0.28}
+              metalness={0.18}
               clearcoat={0.75}
               clearcoatRoughness={0.14}
             />

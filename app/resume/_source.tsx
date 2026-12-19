@@ -103,7 +103,7 @@ function ResumePage() {
           period="Apr 2021 – Present"
           points={[
             <>Translated <strong>Figma and Adobe XD</strong> designs into pixel-accurate, responsive web applications and marketing platforms for <strong>15+ premier enterprise brands</strong> including VIP Bags, Rustomjee, Godrej, Kotak, Tata Chemicals, Shapoorji Pallonji, and RMZ.</>,
-            <>Engineered modern web interfaces using <strong>React.js, Next.js, TypeScript, and Tailwind CSS</strong>; optimized website performance resulting in <strong>20% faster load times</strong>, consistent <strong>Lighthouse scores of 90+</strong>, and a <strong>15% increase in user retention</strong>.</>,
+            <>Engineered modern web interfaces using <strong>React.js, Next.js, TypeScript, and Tailwind CSS</strong>; optimized Core Web Vitals and asset budgets resulting in <strong>20% faster load times</strong> and a <strong>15% increase in user retention</strong>.</>,
             <>Developed responsive <strong>HTML email marketing campaigns for Kotak</strong> reaching <strong>100K+ users</strong> with 100% cross-client inbox fidelity; collaborated closely with UI/UX designers and backend teams.</>,
           ]}
         />

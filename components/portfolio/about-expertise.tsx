@@ -3,8 +3,8 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useState } from "react";
-import { GraduationCap, Grid3x3, Layers, Orbit, ShieldCheck, Sparkles, Zap } from "lucide-react";
-import { CORE_TECHNOLOGIES, PROFILE, SKILL_GROUPS } from "@/lib/resume-data";
+import { CheckCircle2, GraduationCap, Grid3x3, Layers, Orbit, ShieldCheck, Sparkles, Zap } from "lucide-react";
+import { CORE_TECHNOLOGIES, PROFILE } from "@/lib/resume-data";
 import { GithubStats } from "@/components/github-stats";
 import { PeriodicStack } from "./periodic-stack";
 import { GsapReveal, SectionHeader } from "./section-shell";
@@ -32,7 +32,7 @@ const STRENGTHS = [
   {
     icon: Zap,
     title: "Performance Engineering",
-    desc: "Relentless focus on Core Web Vitals, bundle budgets, and lazy media loading — sustaining 90+ Lighthouse scores.",
+    desc: "Relentless focus on Core Web Vitals, bundle budgets, and lazy media loading — delivering 20% faster load times and 15% higher retention.",
   },
   {
     icon: ShieldCheck,
@@ -109,16 +109,64 @@ export function AboutSection() {
             </div>
           </GsapReveal>
 
-          {/* Editorial narrative + 3 core engineering pillars */}
-          <div className="space-y-8">
-            <GsapReveal className="grid gap-6 text-base leading-relaxed text-foreground/90 md:grid-cols-2 md:text-[17px]">
-              <p>
-                Over the past <strong className="text-foreground">10 years</strong> (since July 2016), I have built deep mastery in <strong className="text-foreground">HTML5, CSS3, SCSS, and JavaScript ES6+</strong>—starting at Technofra, leading enterprise SaaS UI workflows at HRMantra (250K+ active employees), and shipping flagship brand platforms at <strong className="text-foreground">Bombay Design Centre</strong>.
-              </p>
-              <p>
-                Specializing in <strong className="text-foreground">React.js, Next.js, TypeScript, Material UI, shadcn/ui, Tailwind CSS, and Zustand</strong>, I translate Figma and Adobe XD design systems into accessible, maintainable interfaces with 90+ Lighthouse performance.
-              </p>
-            </GsapReveal>
+          {/* Editorial narrative + Quick Facts + 3 core engineering pillars */}
+          <div className="space-y-6">
+            <div className="grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
+              <GsapReveal className="flex flex-col justify-between gap-5 rounded-3xl border border-border/65 bg-card/55 p-6 text-base leading-relaxed text-foreground/90 backdrop-blur-md sm:p-7">
+                <div className="space-y-4">
+                  <p>
+                    Over the past <strong className="text-foreground">10 years</strong> (since July 2016), I have built deep mastery across <strong className="text-foreground">HTML5, CSS3, SCSS, and JavaScript ES6+</strong>—starting at Technofra, leading enterprise SaaS UI workflows at HRMantra (250K+ active employees), and shipping flagship brand platforms at <strong className="text-foreground">Bombay Design Centre</strong>.
+                  </p>
+                  <p>
+                    Specializing in <strong className="text-foreground">React.js, Next.js, TypeScript, Material UI, shadcn/ui, Tailwind CSS, and Zustand</strong>, I translate Figma and Adobe XD design systems into accessible, maintainable interfaces engineered for Core Web Vitals and fast real-device loads.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-4">
+                  <span className="font-mono text-[11px] italic text-muted-foreground">
+                    &ldquo;From the first pixel to the last.&rdquo;
+                  </span>
+                  <span className="font-display text-lg font-bold tracking-tight text-accent">
+                    — {PROFILE.name}
+                  </span>
+                </div>
+              </GsapReveal>
+
+              {/* Quick Facts & What I Am Recruiter Card */}
+              <GsapReveal delay={0.06} className="rounded-3xl border border-border/65 bg-card/65 p-6 backdrop-blur-md sm:p-7">
+                <div className="font-mono text-[10px] uppercase tracking-[0.24em] text-accent">
+                  Quick Facts
+                </div>
+                <dl className="mt-4 divide-y divide-border/50 text-xs sm:text-sm">
+                  {[
+                    ["Experience", "10 Years (Jul 2016 – Present)"],
+                    ["Current Role", "Bombay Design Centre"],
+                    ["Specialization", "React.js · Next.js · TypeScript"],
+                    ["Location", "Mumbai, India · Remote"],
+                    ["Recognition", "Kyoorius Design Award 2023"],
+                  ].map(([k, v]) => (
+                    <div key={k} className="flex items-center justify-between gap-3 py-2.5">
+                      <dt className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                        {k}
+                      </dt>
+                      <dd className="text-right font-medium text-foreground">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+
+                <div className="mt-4 flex flex-wrap gap-2 border-t border-border/50 pt-4">
+                  {["Senior Frontend Dev", "UI Engineer", "Design Systems", "Web Vitals"].map((roleTag) => (
+                    <span
+                      key={roleTag}
+                      className="inline-flex items-center gap-1 rounded-full border border-border/70 bg-background/70 px-2.5 py-1 font-mono text-[10px] text-foreground/90"
+                    >
+                      <CheckCircle2 className="h-3 w-3 text-accent" />
+                      {roleTag}
+                    </span>
+                  ))}
+                </div>
+              </GsapReveal>
+            </div>
 
             <div className="grid gap-4 sm:grid-cols-3">
               {STRENGTHS.map((item, idx) => {
@@ -208,7 +256,7 @@ export function ExpertiseSection() {
 
             <GsapReveal
               delay={0.08}
-              className="flex flex-col justify-between gap-5 rounded-3xl border border-slate-800/80 bg-[#070b14] p-6 text-slate-100 shadow-[0_24px_80px_-24px_rgba(2,6,23,0.9)] sm:p-7"
+              className="flex flex-col justify-between gap-5 rounded-3xl border border-blue-900/60 bg-[#0b1938] p-6 text-slate-100 shadow-[0_24px_80px_-24px_rgba(11,25,56,0.9)] sm:p-7"
             >
               <div>
                 <div className="flex items-center justify-between gap-3">
@@ -278,34 +326,47 @@ export function ExpertiseSection() {
           </div>
         )}
 
-        {/* Structured Skill Matrix + Live GitHub Stats */}
-        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {SKILL_GROUPS.map((group, idx) => (
-            <GsapReveal key={group.title} delay={idx * 0.06}>
-              <div className="flex h-full flex-col rounded-3xl border border-border/60 bg-card/45 p-6 backdrop-blur-md transition-colors hover:border-accent/50">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-accent">
-                    {group.title}
-                  </span>
-                  <span className="rounded-full border border-border/70 px-2 py-0.5 font-mono text-[9px] uppercase tracking-widest text-muted-foreground">
-                    {group.badge}
-                  </span>
+        {/* Compact Engineering Practices + Live GitHub Stats (no duplicate stack grid) */}
+        <div className="mt-8 grid gap-5 lg:grid-cols-[0.9fr_1.1fr] lg:items-stretch">
+          <GsapReveal delay={0.08}>
+            <div className="flex h-full flex-col justify-between rounded-3xl border border-border/65 bg-card/55 p-6 backdrop-blur-md">
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-[0.24em] text-accent">
+                  Architecture &amp; Tooling Standards
                 </div>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <span
-                      key={item}
-                      className="rounded-full border border-border/70 bg-background/60 px-3 py-1 text-xs text-foreground/90"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
+                <h3 className="mt-2 font-display text-xl font-bold tracking-tight">
+                  Production Engineering Discipline
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                  Core workflow pillars paired with the Periodic Table above across every enterprise engagement.
+                </p>
               </div>
-            </GsapReveal>
-          ))}
+              <div className="mt-5 flex flex-wrap gap-2">
+                {[
+                  "Component Architecture",
+                  "Core Web Vitals (LCP · CLS · INP)",
+                  "WCAG Accessibility",
+                  "Responsive Web Design",
+                  "Cross-Browser QA",
+                  "BEM Methodology",
+                  "Figma & Adobe XD Handoff",
+                  "Shopify Liquid",
+                  "RESTful APIs",
+                  "Git & GitHub",
+                  "Vite & Webpack",
+                ].map((practice) => (
+                  <span
+                    key={practice}
+                    className="rounded-full border border-border/70 bg-background/65 px-3 py-1 font-mono text-[10.5px] text-foreground/90"
+                  >
+                    {practice}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </GsapReveal>
 
-          <GsapReveal delay={0.24} className="md:col-span-2 lg:col-span-2">
+          <GsapReveal delay={0.14}>
             <GithubStats />
           </GsapReveal>
         </div>

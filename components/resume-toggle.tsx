@@ -24,7 +24,7 @@ const PITCHES: Record<Mode, { icon: React.ReactNode; label: string; headline: st
     bullets: [
       "10 years of frontend engineering across enterprise platforms (Kotak, Yes Bank, AU Bank, Tata Chemicals, Godrej)",
       "Specializing in React.js, Next.js, TypeScript, Material UI, shadcn/ui, Tailwind CSS & Zustand",
-      "20% faster load times, 90+ Lighthouse scores, 15% retention lift, WCAG accessibility",
+      "20% faster load times, 15% retention lift, Core Web Vitals & WCAG accessibility",
       "Works cleanly across product, design, backend, and QA teams",
     ],
     cta: "See enterprise work",

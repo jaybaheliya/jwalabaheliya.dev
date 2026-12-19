@@ -7,7 +7,7 @@ export const NOTES = [
     title: "Shipping brand sites that load fast on real devices",
     date: "2026-05-12",
     minutes: 5,
-    excerpt: "The three levers I keep pulling on Rustomjee, Kotak and Godrej projects to keep Lighthouse in the 90s.",
+    excerpt: "The three levers I keep pulling on Rustomjee, Kotak and Godrej projects to improve Core Web Vitals on real mobile devices.",
   },
   {
     slug: "html-emailers-in-2026",

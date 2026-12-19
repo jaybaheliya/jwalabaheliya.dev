@@ -1,8 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useState } from "react";
-import { Award, Bot, Cpu, Gauge, GraduationCap, Palette, Sliders, Sparkles, Waves } from "lucide-react";
+import { useRef, useState, type PointerEvent } from "react";
+import { ArrowLeft, ArrowRight, Award, Bot, Cpu, Gauge, GraduationCap, Layers, Palette, Sliders, Sparkles, Waves } from "lucide-react";
 import {
   AI_WORKFLOW_TOOLS,
   PERFORMANCE_METRICS,
@@ -411,46 +411,272 @@ export function CreativeEngineeringSection() {
   );
 }
 
-export function AIWorkflowSection() {
-  return (
-    <section id="ai-workflow" className="border-b border-border/50 py-20 md:py-28">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-        <GsapReveal>
-          <SectionHeader
-            index="06"
-            eyebrow="AI-Augmented Engineering"
-            title="Modern delivery velocity with"
-            accentWord="AI-assisted workflows."
-            subtitle="Combining 10 years of senior frontend judgment with Claude, ChatGPT, GitHub Copilot, and Figma MCP Server to move from design system to clean, verified TypeScript faster."
-          />
-        </GsapReveal>
+const DECK_TRANSFORMS = [
+  { x: 0, y: 0, rotate: 0, scale: 1, z: 40, opacity: 1 },
+  { x: 24, y: 14, rotate: 2.5, scale: 0.96, z: 30, opacity: 0.95 },
+  { x: 44, y: 28, rotate: 5, scale: 0.92, z: 20, opacity: 0.85 },
+  { x: -14, y: 36, rotate: -2, scale: 0.88, z: 10, opacity: 0.75 },
+] as const;
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {AI_WORKFLOW_TOOLS.map((tool, idx) => (
-            <GsapReveal key={tool.name} delay={idx * 0.07}>
-              <div className="flex h-full flex-col justify-between rounded-3xl border border-border/70 bg-card/50 p-6 backdrop-blur-xl transition-all hover:-translate-y-1 hover:border-accent/60">
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-accent/35 bg-accent/10 text-accent">
-                      {idx === 3 ? <Cpu className="h-5 w-5" /> : <Bot className="h-5 w-5" />}
-                    </span>
-                    <span className="rounded-full border border-border/70 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                      {tool.tag}
-                    </span>
-                  </div>
-                  <h3 className="mt-5 font-display text-2xl font-bold tracking-tight">
-                    {tool.name}
-                  </h3>
-                  <div className="mt-1 font-mono text-[11px] uppercase tracking-wider text-accent">
-                    {tool.role}
-                  </div>
+export function AIWorkflowSection() {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [dragX, setDragX] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const startXRef = useRef(0);
+  const draggedRef = useRef(false);
+  const total = AI_WORKFLOW_TOOLS.length;
+  const activeTool = AI_WORKFLOW_TOOLS[activeIdx];
+
+  const stepDeck = (dir: 1 | -1) => {
+    setActiveIdx((prev) => (prev + dir + total) % total);
+  };
+
+  const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    startXRef.current = e.clientX;
+    draggedRef.current = false;
+    setIsDragging(true);
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // Ignore if pointer capture is unavailable
+    }
+  };
+
+  const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (!isDragging) return;
+    const dx = e.clientX - startXRef.current;
+    if (Math.abs(dx) > 6) {
+      draggedRef.current = true;
+    }
+    setDragX(Math.max(-180, Math.min(180, dx)));
+  };
+
+  const finishDrag = (e: PointerEvent<HTMLDivElement>) => {
+    if (!isDragging) return;
+    try {
+      if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      }
+    } catch {
+      // Ignore release errors
+    }
+    if (Math.abs(dragX) >= 55) {
+      stepDeck(dragX < 0 ? 1 : -1);
+    }
+    setDragX(0);
+    setIsDragging(false);
+  };
+
+  return (
+    <section id="ai-workflow" className="overflow-x-clip border-b border-border/50 py-20 md:py-28">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:items-center">
+          <GsapReveal>
+            <div>
+              <SectionHeader
+                index="06"
+                eyebrow="AI-Augmented Engineering"
+                title="Modern delivery velocity with"
+                accentWord="AI-assisted workflows."
+                subtitle="Combining 10 years of senior frontend judgment with Claude, ChatGPT, GitHub Copilot, and Figma MCP Server to move from design system to verified TypeScript faster."
+              />
+
+              <div className="flex flex-wrap gap-2">
+                {AI_WORKFLOW_TOOLS.map((tool, idx) => {
+                  const isActive = idx === activeIdx;
+                  return (
+                    <button
+                      key={tool.name}
+                      type="button"
+                      onClick={() => setActiveIdx(idx)}
+                      className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 font-mono text-[11px] uppercase tracking-wider transition-all ${
+                        isActive
+                          ? "border-foreground bg-foreground text-background shadow-sm"
+                          : "border-border/80 bg-card/70 text-foreground/80 hover:border-accent/60 hover:text-accent"
+                      }`}
+                    >
+                      <span>0{idx + 1}</span>
+                      <span>{tool.name}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="mt-6 rounded-3xl border border-border/70 bg-card/60 p-5 backdrop-blur-xl">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
+                    Active Stack Tool · 0{activeIdx + 1} / 0{total}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => stepDeck(1)}
+                    className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-widest text-muted-foreground transition-colors hover:text-accent"
+                  >
+                    Cycle Deck <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
                 </div>
-                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                  {tool.description}
+                <div className="mt-2 font-display text-xl font-bold text-foreground">
+                  {activeTool.name} — {activeTool.role}
+                </div>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                  {activeTool.description}
                 </p>
               </div>
-            </GsapReveal>
-          ))}
+            </div>
+          </GsapReveal>
+
+          <GsapReveal delay={0.08}>
+            <div className="mx-auto w-full max-w-[440px]">
+              <div
+                role="region"
+                aria-label="Swipable AI workflow stack"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "ArrowRight") stepDeck(1);
+                  if (e.key === "ArrowLeft") stepDeck(-1);
+                }}
+                onPointerDown={handlePointerDown}
+                onPointerMove={handlePointerMove}
+                onPointerUp={finishDrag}
+                onPointerCancel={finishDrag}
+                className={`relative flex h-[360px] w-full touch-pan-y select-none items-center justify-center outline-none sm:h-[385px] ${
+                  isDragging ? "cursor-grabbing" : "cursor-grab"
+                }`}
+              >
+                {AI_WORKFLOW_TOOLS.map((tool, idx) => {
+                  const offset = (idx - activeIdx + total) % total;
+                  const isFront = offset === 0;
+                  const pose = DECK_TRANSFORMS[offset];
+                  const Icon = idx === 3 ? Layers : idx === 2 ? Cpu : Bot;
+
+                  const swipeProgress = Math.min(1, Math.abs(dragX) / 110);
+                  const tx = isFront ? dragX : pose.x - swipeProgress * (offset === 1 ? 14 : 6);
+                  const ty = isFront ? Math.abs(dragX) * 0.06 : pose.y - swipeProgress * 5;
+                  const rot = isFront ? dragX * 0.05 : pose.rotate * (1 - swipeProgress * 0.35);
+                  const sc = isFront ? 1 : pose.scale + swipeProgress * 0.02;
+
+                  return (
+                    <button
+                      key={tool.name}
+                      type="button"
+                      onClick={() => {
+                        if (draggedRef.current) return;
+                        if (isFront) {
+                          stepDeck(1);
+                        } else {
+                          setActiveIdx(idx);
+                        }
+                      }}
+                      aria-pressed={isFront}
+                      style={{
+                        zIndex: pose.z,
+                        opacity: isFront ? Math.max(0.7, 1 - swipeProgress * 0.25) : pose.opacity,
+                        transform: `translate3d(${tx}px, ${ty}px, 0) rotate(${rot}deg) scale(${sc})`,
+                      }}
+                      className={`absolute left-2 right-10 top-3 flex h-[310px] flex-col justify-between rounded-3xl border p-6 text-left shadow-xl sm:left-4 sm:right-14 sm:h-[330px] sm:p-7 ${
+                        isDragging && isFront
+                          ? "transition-none"
+                          : "transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                      } ${
+                        isFront
+                          ? "border-foreground/20 bg-foreground text-background shadow-2xl"
+                          : "border-border/80 bg-card/95 text-foreground backdrop-blur-xl hover:border-accent/60"
+                      }`}
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span
+                            className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl border ${
+                              isFront
+                                ? "border-background/20 bg-background/10 text-background"
+                                : "border-accent/35 bg-accent/10 text-accent"
+                            }`}
+                          >
+                            <Icon className="h-5 w-5" />
+                          </span>
+                          <span
+                            className={`rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-wider ${
+                              isFront
+                                ? "border-background/20 bg-background/10 text-background/85"
+                                : "border-border/70 text-muted-foreground"
+                            }`}
+                          >
+                            {tool.tag}
+                          </span>
+                        </div>
+
+                        <div
+                          className={`mt-6 font-mono text-[10px] uppercase tracking-[0.24em] ${
+                            isFront ? "text-background/70" : "text-accent"
+                          }`}
+                        >
+                          0{idx + 1} · {tool.role}
+                        </div>
+                        <h3 className="mt-1.5 font-display text-3xl font-bold tracking-tight">
+                          {tool.name}
+                        </h3>
+                      </div>
+
+                      <div>
+                        <p
+                          className={`text-sm leading-relaxed ${
+                            isFront ? "text-background/85" : "text-muted-foreground"
+                          }`}
+                        >
+                          {tool.description}
+                        </p>
+                        <div
+                          className={`mt-4 flex items-center justify-between border-t pt-3 font-mono text-[10px] uppercase tracking-widest ${
+                            isFront
+                              ? "border-background/15 text-background/65"
+                              : "border-border/60 text-muted-foreground"
+                          }`}
+                        >
+                          <span>{isFront ? "Swipe or drag card" : "Click to bring front"}</span>
+                          <span>Human-Reviewed TS</span>
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="mt-2 flex items-center justify-between px-4">
+                <div className="flex items-center gap-1.5">
+                  {AI_WORKFLOW_TOOLS.map((tool, idx) => (
+                    <button
+                      key={tool.name}
+                      type="button"
+                      aria-label={`Show ${tool.name}`}
+                      onClick={() => setActiveIdx(idx)}
+                      className={`h-1.5 rounded-full transition-all ${
+                        idx === activeIdx ? "w-6 bg-accent" : "w-1.5 bg-border hover:bg-muted-foreground"
+                      }`}
+                    />
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    aria-label="Previous AI tool card"
+                    onClick={() => stepDeck(-1)}
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border/80 bg-card/70 text-foreground transition-colors hover:border-accent hover:text-accent"
+                  >
+                    <ArrowLeft className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next AI tool card"
+                    onClick={() => stepDeck(1)}
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border/80 bg-card/70 text-foreground transition-colors hover:border-accent hover:text-accent"
+                  >
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </GsapReveal>
         </div>
       </div>
     </section>

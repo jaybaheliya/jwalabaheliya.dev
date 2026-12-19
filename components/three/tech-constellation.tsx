@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Html, Line, OrbitControls, Sparkles } from "@react-three/drei";
+import { Line, OrbitControls, Sparkles } from "@react-three/drei";
 import * as THREE from "three";
 import { CORE_TECHNOLOGIES } from "@/lib/resume-data";
 import { WebGLErrorBoundary, useInView, useWebGLReadiness } from "./webgl-guard";
@@ -278,6 +278,51 @@ function OrbitRingLine({
   );
 }
 
+function createCalloutTexture(text: string, active: boolean, hovered: boolean): THREE.CanvasTexture {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 128;
+  const ctx = canvas.getContext("2d")!;
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  ctx.font = "700 28px ui-monospace, SFMono-Regular, Menlo, monospace";
+  const measured = Math.min(440, Math.max(130, ctx.measureText(text).width + 52));
+  const pillX = (canvas.width - measured) / 2;
+  const pillY = 18;
+  const pillH = 62;
+
+  ctx.fillStyle = active ? "rgba(11, 25, 56, 0.94)" : hovered ? "rgba(15, 29, 64, 0.92)" : "rgba(11, 22, 48, 0.78)";
+  ctx.beginPath();
+  ctx.roundRect(pillX, pillY, measured, pillH, 14);
+  ctx.fill();
+
+  ctx.strokeStyle = active
+    ? "rgba(56, 189, 248, 0.95)"
+    : hovered
+      ? "rgba(245, 176, 65, 0.85)"
+      : "rgba(148, 163, 184, 0.35)";
+  ctx.lineWidth = active ? 3.5 : 2.5;
+  ctx.stroke();
+
+  ctx.fillStyle = active ? "#bae6fd" : hovered ? "#fde68a" : "#cbd5e1";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(text, canvas.width / 2, pillY + pillH / 2 + 1);
+
+  ctx.strokeStyle = active ? "rgba(56, 189, 248, 0.9)" : "rgba(148, 163, 184, 0.45)";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(canvas.width / 2, pillY + pillH);
+  ctx.lineTo(canvas.width / 2, canvas.height - 8);
+  ctx.stroke();
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
 function PlanetBody({
   planet,
   active,
@@ -301,6 +346,13 @@ function PlanetBody({
     [planet.color, planet.bandColor],
   );
   useEffect(() => () => planetTex.dispose(), [planetTex]);
+
+  const calloutLabel = active ? `LOCKED // ${planet.name.toUpperCase()}` : planet.shortCode;
+  const labelTex = useMemo(
+    () => createCalloutTexture(calloutLabel, active, hovered),
+    [calloutLabel, active, hovered],
+  );
+  useEffect(() => () => labelTex.dispose(), [labelTex]);
 
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
@@ -409,28 +461,26 @@ function PlanetBody({
           </mesh>
         )}
 
-        {/* Clean elevated NASA micro-HUD callout with vertical stem — never overlaps sphere */}
-        <Html center position={[0, planet.planetSize + 0.36, 0]} style={{ pointerEvents: "auto" }}>
-          <div className="flex flex-col items-center">
-            <button
-              type="button"
-              onClick={() => onSelect(planet.name)}
-              className={`whitespace-nowrap rounded px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider transition-all ${
-                active
-                  ? "border border-sky-400 bg-slate-950/90 text-sky-200 shadow-[0_0_16px_rgba(56,189,248,0.45)] backdrop-blur-md"
-                  : hovered
-                    ? "border border-amber-400/70 bg-slate-950/90 text-amber-200"
-                    : "border border-white/10 bg-slate-950/60 text-slate-300/80 hover:border-white/30"
-              }`}
-            >
-              {active ? `LOCKED // ${planet.name}` : planet.shortCode}
-            </button>
-            <span
-              aria-hidden
-              className={`h-2 w-px ${active ? "bg-sky-400" : "bg-slate-500/40"}`}
-            />
-          </div>
-        </Html>
+        {/* Native WebGL sprite callout — avoids React 19 Drei <Html> unmount race */}
+        <sprite
+          position={[0, planet.planetSize + 0.44, 0]}
+          scale={[active ? 1.55 : 1.05, active ? 0.39 : 0.27, 1]}
+          onClick={(e) => {
+            e.stopPropagation();
+            onSelect(planet.name);
+          }}
+          onPointerOver={(e) => {
+            e.stopPropagation();
+            setHovered(true);
+            document.body.style.cursor = "pointer";
+          }}
+          onPointerOut={() => {
+            setHovered(false);
+            document.body.style.cursor = "auto";
+          }}
+        >
+          <spriteMaterial map={labelTex} transparent depthWrite={false} />
+        </sprite>
       </group>
     </group>
   );

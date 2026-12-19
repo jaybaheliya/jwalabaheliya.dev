@@ -30,7 +30,7 @@ export const PROFILE = {
 
 export const CORE_TECHNOLOGIES = [
   { name: "React.js", category: "Frameworks", level: "Core Stack", detail: "Component architectures, hooks & reusable enterprise UI systems" },
-  { name: "Next.js", category: "Frameworks", level: "Core Stack", detail: "App Router, SSR/SSG, SEO & high-Lighthouse route performance" },
+  { name: "Next.js", category: "Frameworks", level: "Core Stack", detail: "App Router, SSR/SSG, SEO & Core Web Vitals route performance" },
   { name: "TypeScript", category: "Languages", level: "Modern Stack", detail: "Strict type contracts, scalable UI APIs & zero-runtime-guesswork" },
   { name: "JavaScript ES6+", category: "Languages", level: "10 Yrs Mastery", detail: "10 years of async orchestration, DOM mastery & clean modular patterns" },
   { name: "HTML5", category: "Markup & Style", level: "10 Yrs Mastery", detail: "10 years of semantic structure, WCAG landmarks & cross-client email markup" },
@@ -83,7 +83,7 @@ export const SKILL_GROUPS: { title: string; badge: string; items: string[] }[] =
     badge: "Engineering",
     items: [
       "Core Web Vitals (LCP, CLS, INP)",
-      "Lighthouse 90+ Optimization",
+      "Performance & Bundle Optimization",
       "WCAG Accessibility",
       "Component Architecture",
       "Responsive Web Design",
@@ -127,7 +127,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     location: "Mumbai, India",
     highlights: [
       "Translated Figma and Adobe XD designs into pixel-accurate, responsive web applications and marketing platforms for 15+ premier enterprise brands including Rustomjee, Godrej, Kotak Investment Banking, Tata Chemicals, Shapoorji Pallonji, VIP Bags, RMZ, Yes Bank, and AU Bank.",
-      "Engineered modern web interfaces using React.js, Next.js, TypeScript, and Tailwind CSS; optimized website performance resulting in 20% faster load times, consistent Lighthouse scores of 90+, and a 15% increase in user retention.",
+      "Engineered modern web interfaces using React.js, Next.js, TypeScript, and Tailwind CSS; optimized Core Web Vitals and asset budgets resulting in 20% faster load times and a 15% increase in user retention.",
       "Developed responsive HTML email marketing campaigns for Kotak reaching 100K+ users with cross-client inbox fidelity; collaborated closely with UI/UX designers and backend teams.",
     ],
     stack: ["React.js", "Next.js", "TypeScript", "Tailwind CSS", "SCSS", "GSAP", "Shopify Liquid"],
@@ -166,9 +166,9 @@ export const PERFORMANCE_METRICS = [
     pillar: "Speed & Payload",
   },
   {
-    metric: "90+",
-    label: "Lighthouse Scores",
-    context: "Consistently achieved across marketing & enterprise web builds through semantic markup and Core Web Vitals tuning.",
+    metric: "CWV",
+    label: "Core Web Vitals",
+    context: "Optimized across marketing & enterprise web builds through semantic markup, LCP asset discipline, and layout stability.",
     pillar: "Core Web Vitals",
   },
   {

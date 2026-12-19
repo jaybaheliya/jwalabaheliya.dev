@@ -36,7 +36,7 @@ export function useWebGLReadiness() {
 }
 
 export function useIsLightMode() {
-  const [isLight, setIsLight] = useState(false);
+  const [isLight, setIsLight] = useState(true);
 
   useEffect(() => {
     if (typeof document === "undefined") return;

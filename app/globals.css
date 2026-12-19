@@ -7,7 +7,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-html, body { overflow-x: hidden; }
+html, body { overflow-x: clip; }
 
 /*
  * Design system definition.
@@ -68,40 +68,40 @@ html, body { overflow-x: hidden; }
 
 :root {
   --radius: 0.5rem;
-  /* Editorial obsidian dark palette — deep architectural charcoal + luminous warm amber + cool cyan */
-  --background: oklch(0.105 0.014 264);
-  --foreground: oklch(0.955 0.008 90);
-  --card: oklch(0.145 0.016 264);
-  --card-foreground: oklch(0.955 0.008 90);
-  --popover: oklch(0.145 0.016 264);
-  --popover-foreground: oklch(0.955 0.008 90);
-  --primary: oklch(0.955 0.008 90);
-  --primary-foreground: oklch(0.105 0.014 264);
-  --secondary: oklch(0.18 0.015 264);
-  --secondary-foreground: oklch(0.9 0.01 90);
-  --muted: oklch(0.19 0.012 264);
-  --muted-foreground: oklch(0.65 0.014 260);
-  /* Luminous warm gold/amber accent — crisp contrast on obsidian */
+  /* Editorial midnight navy palette — deep architectural navy + luminous warm amber + cool cyan */
+  --background: oklch(0.145 0.052 262);
+  --foreground: oklch(0.96 0.008 240);
+  --card: oklch(0.19 0.055 262);
+  --card-foreground: oklch(0.96 0.008 240);
+  --popover: oklch(0.19 0.055 262);
+  --popover-foreground: oklch(0.96 0.008 240);
+  --primary: oklch(0.96 0.008 240);
+  --primary-foreground: oklch(0.145 0.052 262);
+  --secondary: oklch(0.235 0.055 262);
+  --secondary-foreground: oklch(0.91 0.012 240);
+  --muted: oklch(0.235 0.052 262);
+  --muted-foreground: oklch(0.7 0.025 252);
+  /* Luminous warm gold/amber accent — crisp contrast on deep midnight navy */
   --accent: oklch(0.82 0.165 78);
   --accent-secondary: oklch(0.76 0.14 215);
-  --accent-foreground: oklch(0.12 0.02 65);
+  --accent-foreground: oklch(0.14 0.04 260);
   --destructive: oklch(0.65 0.22 25);
   --destructive-foreground: oklch(0.98 0.005 25);
-  --border: oklch(0.24 0.014 264);
-  --input: oklch(0.21 0.014 264);
+  --border: oklch(0.29 0.05 262);
+  --input: oklch(0.25 0.05 262);
   --ring: oklch(0.82 0.165 78);
   --chart-1: oklch(0.82 0.165 78);
   --chart-2: oklch(0.76 0.14 215);
   --chart-3: oklch(0.68 0.16 155);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.13 0.014 264);
-  --sidebar-foreground: oklch(0.955 0.008 90);
+  --sidebar: oklch(0.165 0.052 262);
+  --sidebar-foreground: oklch(0.96 0.008 240);
   --sidebar-primary: oklch(0.82 0.165 78);
-  --sidebar-primary-foreground: oklch(0.12 0.02 65);
-  --sidebar-accent: oklch(0.19 0.014 264);
-  --sidebar-accent-foreground: oklch(0.955 0.008 90);
-  --sidebar-border: oklch(0.24 0.014 264);
+  --sidebar-primary-foreground: oklch(0.14 0.04 260);
+  --sidebar-accent: oklch(0.23 0.055 262);
+  --sidebar-accent-foreground: oklch(0.96 0.008 240);
+  --sidebar-border: oklch(0.29 0.05 262);
   --sidebar-ring: oklch(0.82 0.165 78);
 
   --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
@@ -109,26 +109,26 @@ html, body { overflow-x: hidden; }
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
-/* Light mode override — toggled by adding `.light` on <html>. Dark is default (:root above). */
+/* Light mode override — warm alabaster surfaces paired with deep midnight navy ink (not black). */
 .light {
   --background: oklch(0.975 0.006 85);
-  --foreground: oklch(0.15 0.02 260);
+  --foreground: oklch(0.22 0.085 262);
   --card: oklch(0.995 0.002 85);
-  --card-foreground: oklch(0.15 0.02 260);
+  --card-foreground: oklch(0.22 0.085 262);
   --popover: oklch(0.995 0.002 85);
-  --popover-foreground: oklch(0.15 0.02 260);
-  --primary: oklch(0.15 0.02 260);
-  --primary-foreground: oklch(0.985 0.003 260);
-  --secondary: oklch(0.935 0.007 85);
-  --secondary-foreground: oklch(0.2 0.02 260);
-  --muted: oklch(0.935 0.007 85);
-  --muted-foreground: oklch(0.44 0.014 260);
-  --accent: oklch(0.54 0.18 250);
+  --popover-foreground: oklch(0.22 0.085 262);
+  --primary: oklch(0.22 0.085 262);
+  --primary-foreground: oklch(0.985 0.003 240);
+  --secondary: oklch(0.94 0.012 250);
+  --secondary-foreground: oklch(0.24 0.075 262);
+  --muted: oklch(0.94 0.012 250);
+  --muted-foreground: oklch(0.43 0.04 258);
+  --accent: oklch(0.52 0.185 254);
   --accent-secondary: oklch(0.52 0.16 205);
-  --accent-foreground: oklch(0.985 0.003 260);
-  --border: oklch(0.875 0.01 85);
-  --input: oklch(0.9 0.009 85);
-  --ring: oklch(0.54 0.18 250);
+  --accent-foreground: oklch(0.985 0.003 240);
+  --border: oklch(0.875 0.016 250);
+  --input: oklch(0.9 0.014 250);
+  --ring: oklch(0.52 0.185 254);
 }
 
 @layer base {

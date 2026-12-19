@@ -147,7 +147,7 @@ export function HeroSection() {
             {[
               { k: "10 Yrs", v: "Frontend Craft" },
               { k: "15+", v: "Enterprise Brands" },
-              { k: "90+", v: "Lighthouse" },
+              { k: "15%", v: "Retention Lift" },
               { k: "20%", v: "Faster Load" },
             ].map((stat) => (
               <div

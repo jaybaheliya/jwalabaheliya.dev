@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Sparkles } from "lucide-react";
+import { Bot, Braces, Code2, Layers, Orbit, Sparkles, Wand2 } from "lucide-react";
 
 type ElementCategory =
   | "Frameworks"
@@ -81,7 +81,7 @@ export const PERIODIC_STACK: StackElement[] = [
     category: "Frameworks",
     badge: "Core Production",
     summary:
-      "App Router architecture, SSR/SSG rendering, image optimization, and Core Web Vitals tuning for 90+ Lighthouse scores.",
+      "App Router architecture, SSR/SSG rendering, image optimization, and Core Web Vitals tuning for fast real-world page loads.",
     usage: "High-traffic corporate platforms, SEO-focused brand sites & portfolio apps.",
   },
   {
@@ -266,6 +266,15 @@ const FILTERS: ("All" | ElementCategory)[] = [
   "Creative R&D",
 ];
 
+const CATEGORY_ICON: Record<ElementCategory, typeof Code2> = {
+  Frameworks: Layers,
+  "UI Systems": Code2,
+  "Markup & JS": Braces,
+  "State & Motion": Wand2,
+  "AI Workflow": Bot,
+  "Creative R&D": Orbit,
+};
+
 export function PeriodicStack() {
   const [filter, setFilter] = useState<"All" | ElementCategory>("All");
   const [activeSymbol, setActiveSymbol] = useState<string>("Re");
@@ -273,6 +282,7 @@ export function PeriodicStack() {
   const activeEl =
     PERIODIC_STACK.find((el) => el.symbol === activeSymbol) ?? PERIODIC_STACK[0];
   const activeTone = CATEGORY_TONE[activeEl.category];
+  const ActiveCategoryIcon = CATEGORY_ICON[activeEl.category];
 
   return (
     <div className="space-y-6">
@@ -366,16 +376,17 @@ export function PeriodicStack() {
               </span>
             </div>
 
-            <div className="mt-6 flex items-baseline gap-4">
+            <div className="mt-6 flex items-center gap-4">
               <div
-                className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl border font-display text-3xl font-bold"
+                className="relative grid h-16 w-16 shrink-0 place-items-center rounded-2xl border font-display text-2xl font-bold"
                 style={{
                   borderColor: `${activeTone.dot}55`,
                   backgroundColor: `${activeTone.dot}14`,
                   color: activeTone.dot,
                 }}
               >
-                {activeEl.symbol}
+                <span>{activeEl.symbol}</span>
+                <ActiveCategoryIcon className="absolute -right-1.5 -top-1.5 h-5 w-5 rounded-full border border-border bg-card p-0.5 text-foreground" />
               </div>
               <div className="min-w-0">
                 <h3 className="truncate font-display text-2xl font-bold tracking-tight sm:text-3xl">

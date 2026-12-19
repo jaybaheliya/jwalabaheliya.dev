@@ -91,7 +91,7 @@ export async function downloadResumePdf() {
   const skillLines = [
     "Frontend & UI: HTML5, CSS3, SCSS, JavaScript ES6+, TypeScript, React.js, Next.js, Tailwind CSS, Material UI, shadcn/ui, Zustand",
     "Animation & Creative: GSAP, Lottie, SVG & CSS Animations, Three.js / React Three Fiber (Portfolio Creative Engineering)",
-    "Performance & Craft: Core Web Vitals, Lighthouse 90+, WCAG Accessibility, Figma-to-Code, Cross-Browser QA, Shopify Liquid",
+    "Performance & Craft: Core Web Vitals, Bundle Optimization, WCAG Accessibility, Figma-to-Code, Cross-Browser QA, Shopify Liquid",
     "AI-Assisted Engineering: Claude, ChatGPT, GitHub Copilot, Figma MCP Server",
   ];
   for (const row of skillLines) {

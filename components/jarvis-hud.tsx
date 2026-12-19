@@ -43,7 +43,7 @@ const QUICK_QUERIES: { label: string; response: string }[] = [
   {
     label: "Impact?",
     response:
-      "20% FASTER LOAD TIMES · 90+ LIGHTHOUSE SCORES · 15% RETENTION LIFT · KYOORIUS DESIGN AWARD 2023.",
+      "20% FASTER LOAD TIMES · CORE WEB VITALS TUNED · 15% RETENTION LIFT · KYOORIUS DESIGN AWARD 2023.",
   },
 ];
 
@@ -206,7 +206,7 @@ export function JarvisHud() {
     synth.cancel();
     if (soundOn) playJarvisChime(580, 860);
     const utter = new SpeechSynthesisUtterance(
-      "Systems online. Jwala Baheliya is a Senior Frontend Developer based in Mumbai with ten years of experience specializing in React, Next.js, TypeScript, HTML, CSS, SCSS, and JavaScript. He has shipped web experiences for Godrej, Kotak Investment Banking, Tata Chemicals, Rustomjee, Shapoorji Pallonji, and VIP Bags, achieving twenty percent faster load times, ninety-plus Lighthouse scores, and a Kyoorius Design Award in 2023.",
+      "Systems online. Jwala Baheliya is a Senior Frontend Developer based in Mumbai with ten years of experience specializing in React, Next.js, TypeScript, HTML, CSS, SCSS, and JavaScript. He has shipped web experiences for Godrej, Kotak Investment Banking, Tata Chemicals, Rustomjee, Shapoorji Pallonji, and VIP Bags, achieving twenty percent faster load times, a fifteen percent lift in user retention, and a Kyoorius Design Award in 2023.",
     );
     utter.rate = 1.02;
     utter.pitch = 0.94;

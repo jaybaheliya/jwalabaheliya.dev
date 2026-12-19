@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 
-const KEY = "jb-color-mode-v2";
+const KEY = "jb-color-mode-v3";
 type Mode = "light" | "dark";
 
 export function applyMode(mode: Mode) {
@@ -19,11 +19,11 @@ export function getSavedMode(): Mode {
     const saved = localStorage.getItem(KEY);
     if (saved === "light" || saved === "dark") return saved;
   } catch {}
-  return "dark";
+  return "light";
 }
 
 export function ThemeSwitcher() {
-  const [mode, setMode] = useState<Mode>("dark");
+  const [mode, setMode] = useState<Mode>("light");
 
   useEffect(() => {
     const m = getSavedMode();
